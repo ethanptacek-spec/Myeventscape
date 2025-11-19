@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MyEventScape — Public Safety Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <div class="bg-grid"></div>
+    <div class="page page--wide">
+      <header class="site-header">
+        <a class="logo" href="index.html">MyEventScape</a>
+        <nav>
+          <a href="dashboards.html">Command</a>
+          <a href="map.html">Map Lab</a>
+          <a href="vendor.html">Vendors</a>
+        </nav>
+      </header>
+
+      <main class="safety-main">
+        <section class="hero hero--sub">
+          <div class="hero__content">
+            <p class="eyebrow">Public safety</p>
+            <h1>Approve events with the same data planners see.</h1>
+            <p class="lede">
+              Every permit submission includes safety plans, community notes, and map states. Review, request changes,
+              or approve with one click.
+            </p>
+          </div>
+        </section>
+
+        <section class="safety-board">
+          <div class="section__header">
+            <h2>Permits in queue</h2>
+            <p>Approve or request updates before publishing to the live operations teams.</p>
+          </div>
+          <div class="permit-board" data-safety-permits>
+            <article class="permit-card permit-card--empty">No permit submissions yet.</article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>© MyEventScape · Civic innovation for bold experiences. <a href="mailto:hello@myeventscape.com">hello@myeventscape.com</a></p>
+      </footer>
+    </div>
+  </body>
+</html>

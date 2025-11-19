@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MyEventScape — Vendor Workspace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="script.js"></script>
+  </head>
+  <body class="map-body">
+    <div class="bg-grid"></div>
+    <div class="page page--wide">
+      <header class="site-header">
+        <a class="logo" href="index.html">MyEventScape</a>
+        <nav>
+          <a href="dashboards.html">Command</a>
+          <a href="map.html">Map Lab</a>
+          <a class="pill pill--outline" href="safety.html">Public safety</a>
+        </nav>
+      </header>
+
+      <main class="vendor-main">
+        <section class="hero hero--sub">
+          <div class="hero__content">
+            <p class="eyebrow">Vendor account</p>
+            <h1>Upload products, proof, and map coordinates once.</h1>
+            <p class="lede">
+              Your catalog, photos, and pin coordinates appear instantly in the city's command dashboard so planners can
+              adopt them without back-and-forth email chains.
+            </p>
+          </div>
+        </section>
+
+        <section class="vendor-form-section">
+          <div class="section__header">
+            <h2>Share your activation</h2>
+            <p>Include location coordinates (lat/long) so teams can drop your pin directly onto their plan.</p>
+          </div>
+          <form class="vendor-form" data-vendor-form>
+            <div class="form-grid">
+              <label>
+                Business name
+                <input type="text" name="business" placeholder="StageCo Rentals" required />
+              </label>
+              <label>
+                Category
+                <input type="text" name="category" placeholder="Staging / Production" />
+              </label>
+              <label>
+                Contact
+                <input type="text" name="contact" placeholder="sarah@stageco.com · (415) 555-9912" />
+              </label>
+              <label>
+                Photo URL
+                <input type="url" name="photo" placeholder="https://..." />
+              </label>
+              <label>
+                Latitude
+                <input type="number" name="lat" step="0.000001" placeholder="30.267200" required />
+              </label>
+              <label>
+                Longitude
+                <input type="number" name="lng" step="0.000001" placeholder="-97.743100" required />
+              </label>
+            </div>
+            <label>
+              Description / activation summary
+              <textarea name="description" rows="3" placeholder="Main stage build, load-in schedule, site power needs."></textarea>
+            </label>
+            <label>
+              Offerings (one per line)
+              <textarea name="offerings" rows="4" placeholder="60' x 40' stage\nTruss + lighting package\nBackline support"></textarea>
+            </label>
+            <button type="submit" class="btn btn--primary">Save & share with city</button>
+            <p class="send-status" data-vendor-status>Uploads sync immediately to the city workspace.</p>
+          </form>
+        </section>
+
+        <section class="vendor-catalog-section">
+          <div class="section__header">
+            <h2>Your catalog</h2>
+            <p>These entries populate the command dashboard and Map Lab import list.</p>
+          </div>
+          <ul class="vendor-catalog" data-vendor-catalog>
+            <li class="vendor-empty">No submissions yet.</li>
+          </ul>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>© MyEventScape · Civic innovation for bold experiences. <a href="mailto:hello@myeventscape.com">hello@myeventscape.com</a></p>
+      </footer>
+    </div>
+  </body>
+</html>

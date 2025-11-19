@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MyEventScape — Command Workspace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <div class="bg-grid"></div>
+    <div class="page page--wide">
+      <header class="site-header">
+        <a class="logo" href="index.html">MyEventScape</a>
+        <nav>
+          <a href="index.html#signal">Signal</a>
+          <a href="map.html">Map Lab</a>
+          <a href="vendor.html">Vendor portal</a>
+          <a class="pill pill--outline" href="safety.html">Public safety</a>
+        </nav>
+      </header>
+
+      <main class="workspace">
+        <section class="hero hero--sub">
+          <div class="hero__content">
+            <p class="eyebrow">Unified screen</p>
+            <h1>The entire event brain, one screen.</h1>
+            <p class="lede">
+              Advanced mapping, vendor intelligence, permit intake, and dispatch happen here. Pick a plan,
+              adopt vendor pins, submit permits straight to public safety, and send the update to the right teams.
+            </p>
+          </div>
+        </section>
+
+        <section class="workspace-grid">
+          <article class="widget widget--map">
+            <header>
+              <div>
+                <p class="eyebrow">Enterprise map</p>
+                <h2>Latest plan snapshot</h2>
+              </div>
+              <a class="pill pill--outline" href="map.html">Open Map Lab</a>
+            </header>
+            <div class="map-snapshot" data-plan-snapshot>
+              <div>
+                <p class="label">Plan</p>
+                <strong data-plan-latest-title>Waiting for first save</strong>
+              </div>
+              <div>
+                <p class="label">Pins</p>
+                <strong data-plan-latest-count>0</strong>
+              </div>
+              <div>
+                <p class="label">Updated</p>
+                <strong data-plan-latest-time>—</strong>
+              </div>
+            </div>
+            <p class="map-note">
+              Snapshot mirrors the most recent plan saved in Map Lab (with planner + vendor pins). Refresh to pull the
+              newest pins and details.
+            </p>
+            <button type="button" class="btn btn--ghost" data-plan-refresh>Refresh plans</button>
+          </article>
+
+          <article class="widget widget--vendors">
+            <header>
+              <div>
+                <p class="eyebrow">Vendor intelligence</p>
+                <h2>Partner uploads</h2>
+              </div>
+            </header>
+            <ul class="vendor-feed" data-vendor-dashboard>
+              <li class="vendor-empty">No vendor uploads yet. Invite partners via the vendor workspace.</li>
+            </ul>
+            <a class="btn btn--ghost" href="vendor.html">Open vendor workspace</a>
+          </article>
+
+          <article class="widget widget--tasks">
+            <header>
+              <p class="eyebrow">Operator stream</p>
+              <h2>Live actions</h2>
+            </header>
+            <ul class="task-list">
+              <li>
+                <strong>Permitting</strong>
+                <span>Noise variance annotated with photos · Due 4pm</span>
+              </li>
+              <li>
+                <strong>Vendors</strong>
+                <span>Metro Food Collective missing insurance · Ping sent</span>
+              </li>
+              <li>
+                <strong>Community</strong>
+                <span>Neighborhood board comment logged on 5th Street reroute</span>
+              </li>
+              <li>
+                <strong>Staffing</strong>
+                <span>EMS shift roster awaiting confirmation</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="widget widget--library">
+            <header>
+              <div>
+                <p class="eyebrow">Plan library</p>
+                <h2>Select a plan to work with</h2>
+              </div>
+            </header>
+            <div class="plan-list" data-plan-options>
+              <p class="plan-empty" data-plan-none>No saved plans yet. Jump to Map Lab and save your routing.</p>
+            </div>
+            <div class="plan-detail" data-plan-detail>
+              <p>Select a plan to see pin highlights and recipients.</p>
+            </div>
+          </article>
+
+          <article class="widget widget--send">
+            <header>
+              <div>
+                <p class="eyebrow">Dispatch</p>
+                <h2>Send the plan</h2>
+              </div>
+            </header>
+            <form class="send-form" onsubmit="return false;">
+              <fieldset>
+                <legend>Recipients</legend>
+                <label>
+                  <input type="checkbox" data-recipient value="operations" /> Operations Command
+                </label>
+                <label>
+                  <input type="checkbox" data-recipient value="police" /> Police + Traffic
+                </label>
+                <label>
+                  <input type="checkbox" data-recipient value="ems" /> EMS + Fire
+                </label>
+                <label>
+                  <input type="checkbox" data-recipient value="communications" /> Communications
+                </label>
+              </fieldset>
+              <button type="button" class="btn btn--primary" data-plan-send>Send selected plan</button>
+              <p class="send-status" data-send-notice>Select a plan and recipients to dispatch.</p>
+            </form>
+          </article>
+
+          <article class="widget widget--permit">
+            <header>
+              <div>
+                <p class="eyebrow">Permit intake</p>
+                <h2>City template</h2>
+              </div>
+            </header>
+            <form class="permit-form" data-permit-form>
+              <div class="form-grid">
+                <label>
+                  Event title
+                  <input type="text" name="eventName" placeholder="River Parade — based on NYC SAPO template" required />
+                </label>
+                <label>
+                  Organizer / agency
+                  <input type="text" name="organizer" placeholder="City of Austin — Tourism & Music" required />
+                </label>
+                <label>
+                  Event dates & hours
+                  <input type="text" name="dates" placeholder="Sept 9, 10:00–22:00" required />
+                </label>
+                <label>
+                  Location / streets
+                  <input type="text" name="location" placeholder="Congress Ave · 3rd to 8th" required />
+                </label>
+                <label>
+                  Estimated attendance
+                  <input type="number" name="attendance" placeholder="25000" required />
+                </label>
+                <label>
+                  Primary contact
+                  <input type="text" name="contact" placeholder="Jordan Ortiz · (512) 555-1020" required />
+                </label>
+              </div>
+              <label>
+                Public safety / EMS plan
+                <textarea name="safetyPlan" rows="4" placeholder="Describe staging, EMS, fire lanes, weather plan, comms."></textarea>
+              </label>
+              <label>
+                Community considerations
+                <textarea name="community" rows="3" placeholder="Street closures, resident outreach, accessibility plan."></textarea>
+              </label>
+              <button type="submit" class="btn btn--primary">Submit permit to public safety</button>
+              <p class="send-status" data-permit-status>Modeled after common municipal special-event permit templates.</p>
+            </form>
+          </article>
+
+          <article class="widget widget--permit-queue">
+            <header>
+              <div>
+                <p class="eyebrow">Public safety queue</p>
+                <h2>Permits awaiting approval</h2>
+              </div>
+            </header>
+            <ul class="permit-queue" data-permit-summary>
+              <li class="permit-empty">No permit submissions yet.</li>
+            </ul>
+            <a class="btn btn--ghost" href="safety.html">Open public safety dashboard</a>
+          </article>
+
+          <article class="widget widget--activity">
+            <header>
+              <div>
+                <p class="eyebrow">Log</p>
+                <h2>Recent sends</h2>
+              </div>
+            </header>
+            <ul class="dispatch-list" data-dispatch-list>
+              <li class="dispatch-empty">No dispatches yet.</li>
+            </ul>
+          </article>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>© MyEventScape · Civic innovation for bold experiences. <a href="mailto:hello@myeventscape.com">hello@myeventscape.com</a></p>
+      </footer>
+    </div>
+  </body>
+</html>
