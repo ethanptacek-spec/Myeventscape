@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MyEventScape — Vendor Workspace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/public/styles.css" />
+    <style>
+      @import url('styles.css');
+      @import url('/styles.css');
+      @import url('/public/styles.css');
+    </style>
+    <script defer src="script.js"></script>
+  </head>
+  <body class="dash-neo dash-neo--green">
+    <div class="dash2-shell dash2-shell--full">
+      <main class="dash2-main">
+        <header class="dash2-top">
+          <div class="dash2-top__left">
+            <nav class="dash2-top-links">
+              <a href="dashboards.html">Return to dashboard</a>
+            </nav>
+            <div class="dash2-search">
+              <button type="button">🔍</button>
+              <input type="search" placeholder="Search vendors, uploads..." />
+            </div>
+          </div>
+          <div class="dash2-user">
+            <button class="dash2-round" type="button">+</button>
+            <div class="dash2-user__meta">
+              <span class="dash2-avatar" data-profile-avatar-display>JT</span>
+              <div>
+                <strong data-profile-name-display>Jordan Ortiz</strong>
+                <span data-profile-meta-display>Operations Lead</span>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <section class="dash2-hero">
+          <div>
+            <h1>Vendor workspace</h1>
+            <p>Upload your activation once and sync it everywhere.</p>
+          </div>
+          <div class="dash2-hero__actions">
+            <a class="dash2-btn dash2-btn--solid" href="vendor-directory.html">View directory</a>
+            <a class="dash2-btn dash2-btn--ghost" href="map-entry.html">Open Map Lab</a>
+          </div>
+        </section>
+
+        <section class="dash2-card">
+          <header>
+            <strong>Share your activation</strong>
+          </header>
+          <form class="dash2-form" data-vendor-form>
+            <div class="dash2-form__grid">
+              <label>
+                Business name
+                <input type="text" name="business" placeholder="StageCo Rentals" required />
+              </label>
+              <label>
+                Category
+                <input type="text" name="category" placeholder="Staging / Production" />
+              </label>
+              <label>
+                Contact
+                <input type="text" name="contact" placeholder="sarah@stageco.com · (415) 555-9912" />
+              </label>
+              <label>
+                Photo URL
+                <input type="url" name="photo" placeholder="https://..." />
+              </label>
+              <label>
+                Latitude
+                <input type="number" name="lat" step="0.000001" placeholder="30.267200" required />
+              </label>
+              <label>
+                Longitude
+                <input type="number" name="lng" step="0.000001" placeholder="-97.743100" required />
+              </label>
+            </div>
+            <label>
+              Description / activation summary
+              <textarea name="description" rows="3" placeholder="Main stage build, load-in schedule, site power needs."></textarea>
+            </label>
+            <label>
+              Offerings (one per line)
+              <textarea name="offerings" rows="4" placeholder="60' x 40' stage\nTruss + lighting package\nBackline support"></textarea>
+            </label>
+            <button type="submit" class="dash2-btn dash2-btn--solid">Save & share with city</button>
+            <p class="send-status" data-vendor-status>Uploads sync immediately to the city workspace.</p>
+          </form>
+        </section>
+
+        <section class="dash2-card">
+          <header>
+            <strong>Your catalog</strong>
+          </header>
+          <ul class="dash2-list" data-vendor-catalog>
+            <li class="vendor-empty">No submissions yet.</li>
+          </ul>
+        </section>
+      </main>
+    </div>
+
+    <script type="module">
+      const loadAuth = async () => {
+        try {
+          return await import('/auth.js');
+        } catch (error) {
+          return await import('./auth.js');
+        }
+      };
+      loadAuth().then((mod) => mod.initPrivate?.());
+    </script>
+  </body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MyEventScape — Public Safety</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/public/styles.css" />
+    <style>
+      @import url('styles.css');
+      @import url('/styles.css');
+      @import url('/public/styles.css');
+    </style>
+    <script defer src="script.js"></script>
+  </head>
+  <body class="dash-neo dash-neo--green">
+    <div class="dash2-shell dash2-shell--full dash2-shell--with-side">
+      <main class="dash2-main">
+        <header class="dash2-top">
+          <div class="dash2-top__left">
+            <nav class="dash2-top-links">
+              <a href="dashboards.html">Return to dashboard</a>
+            </nav>
+            <div class="dash2-search">
+              <button type="button">🔍</button>
+              <input type="search" placeholder="Search permits, incidents, teams..." />
+            </div>
+          </div>
+          <div class="dash2-user">
+            <button class="dash2-round" type="button">+</button>
+            <div class="dash2-user__meta">
+              <span class="dash2-avatar" data-profile-avatar-display>JT</span>
+              <div>
+                <strong data-profile-name-display>Jordan Ortiz</strong>
+                <span data-profile-meta-display>Operations Lead</span>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <section class="dash2-hero">
+          <div>
+            <h1>Public safety</h1>
+            <p>Review permit intake, coordinate EMS staging, and keep agencies aligned.</p>
+          </div>
+          <div class="dash2-hero__actions">
+            <a class="dash2-btn dash2-btn--solid" href="dashboards.html">Open command</a>
+            <a class="dash2-btn dash2-btn--ghost" href="map-entry.html">Open Map Lab</a>
+          </div>
+        </section>
+
+        <section class="dash2-kpis">
+          <article class="dash2-kpi dash2-kpi--accent">
+            <p>Permits in queue</p>
+            <strong data-metric-permits>0</strong>
+            <span>Awaiting review</span>
+          </article>
+          <article class="dash2-kpi">
+            <p>Active incidents</p>
+            <strong>4</strong>
+            <span>Monitoring today</span>
+          </article>
+          <article class="dash2-kpi">
+            <p>Agencies notified</p>
+            <strong>7</strong>
+            <span>Since morning briefing</span>
+          </article>
+        </section>
+
+        <section class="dash2-card">
+          <header>
+            <strong>Permit review board</strong>
+          </header>
+          <div class="permit-board" data-safety-permits>
+            <article class="permit-card permit-card--empty">No permit submissions yet.</article>
+          </div>
+        </section>
+
+        <section class="dash2-grid">
+          <article class="dash2-card">
+            <header>
+              <strong>Risk monitors</strong>
+            </header>
+            <ul class="dash2-list">
+              <li>Heat advisory watch · 98°F forecast</li>
+              <li>Traffic closure update · 4th Street</li>
+              <li>EMS staging confirmed · Gate B</li>
+              <li>Radio check-in complete · 14:00</li>
+            </ul>
+          </article>
+
+          <article class="dash2-card">
+            <header>
+              <strong>Dispatch ready</strong>
+            </header>
+            <p class="send-status">Send plan PDFs or live maps to joint command posts.</p>
+            <div class="dash2-hero__actions">
+              <a class="dash2-btn dash2-btn--solid" href="dashboards.html">Send dispatch</a>
+              <a class="dash2-btn dash2-btn--ghost" href="map-entry.html">Review plan</a>
+            </div>
+          </article>
+        </section>
+      </main>
+
+      <aside class="dash2-side">
+        <article class="dash2-card">
+          <header>
+            <strong>Safety highlights</strong>
+          </header>
+          <ul class="dash2-list">
+            <li>Permit queue with attachments and revision history.</li>
+            <li>Risk monitors for weather, crowd density, and media alerts.</li>
+            <li>Dispatch-ready PDFs and live map links.</li>
+            <li>Real-time communication log with agencies.</li>
+          </ul>
+        </article>
+
+        <article class="dash2-card">
+          <header>
+            <strong>Next briefing</strong>
+          </header>
+          <ul class="dash2-list">
+            <li>3:30 PM agency huddle</li>
+            <li>Review emergency access grid</li>
+            <li>Confirm barricade staging</li>
+          </ul>
+        </article>
+      </aside>
+    </div>
+    <script type="module">
+      const loadAuth = async () => {
+        try {
+          return await import('/auth.js');
+        } catch (error) {
+          return await import('./auth.js');
+        }
+      };
+      loadAuth().then((mod) => mod.initPrivate?.());
+    </script>
+  </body>
+</html>

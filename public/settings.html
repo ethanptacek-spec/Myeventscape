@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MyEventScape — Profile Settings</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/public/styles.css" />
+    <style>
+      @import url('styles.css');
+      @import url('/styles.css');
+      @import url('/public/styles.css');
+    </style>
+    <script defer src="script.js"></script>
+  </head>
+  <body class="dash-neo dash-neo--green">
+    <div class="dash2-shell">
+      <aside class="dash2-sidebar">
+        <div class="dash2-brand">
+          <div class="dash2-mark">ME</div>
+          <div>
+            <strong>MyEventScape</strong>
+            <span>Command</span>
+          </div>
+        </div>
+        <div class="dash2-section">
+          <p class="dash2-label">Menu</p>
+          <nav class="dash2-nav">
+            <a href="dashboards.html">Dashboard</a>
+            <a href="map-entry.html">Map Lab</a>
+            <a href="vendor.html">Vendors</a>
+            <a href="vendor-directory.html">Directory</a>
+            <a href="safety.html">Public safety</a>
+          </nav>
+        </div>
+        <div class="dash2-section">
+          <p class="dash2-label">General</p>
+          <nav class="dash2-nav">
+            <a class="is-active" href="settings.html">Settings</a>
+            <a href="pricing.html">Billing</a>
+            <a href="contact.html">Support</a>
+            <a data-logout href="create-event.html">Logout</a>
+          </nav>
+        </div>
+        <div class="dash2-storage">
+          <p>Storage</p>
+          <div class="dash2-bar"><span></span></div>
+          <small>42 GB of 256 GB</small>
+        </div>
+      </aside>
+
+      <main class="dash2-main">
+        <header class="dash2-top">
+          <div class="dash2-top__left">
+            <nav class="dash2-top-links">
+              <a href="settings.html">Settings</a>
+              <a data-logout href="create-event.html">Log out</a>
+            </nav>
+            <div class="dash2-search">
+              <button type="button">🔍</button>
+              <input type="search" placeholder="Search settings..." />
+            </div>
+          </div>
+          <div class="dash2-user">
+            <button class="dash2-round" type="button">+</button>
+            <div class="dash2-user__meta">
+              <span class="dash2-avatar" data-profile-avatar-display>JT</span>
+              <div>
+                <strong data-profile-name-display>Jordan Ortiz</strong>
+                <span data-profile-meta-display>Operations Lead</span>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <section class="dash2-hero">
+          <div>
+            <h1>Profile settings</h1>
+            <p>Personalize your command profile and keep your team updated.</p>
+          </div>
+        </section>
+
+        <section class="dash2-card">
+          <header>
+            <strong>Profile details</strong>
+          </header>
+          <form class="dash2-form" data-profile-form>
+            <div class="dash2-form__grid">
+              <label>
+                Full name
+                <input type="text" name="name" placeholder="Jordan Ortiz" data-profile-field="name" />
+              </label>
+              <label>
+                Organization
+                <input type="text" name="org" placeholder="City of Austin" data-profile-field="org" />
+              </label>
+              <label>
+                Role
+                <input type="text" name="role" placeholder="Operations Lead" data-profile-field="role" />
+              </label>
+              <label>
+                Work email
+                <input type="email" name="email" placeholder="jordan@agency.gov" data-profile-field="email" />
+              </label>
+              <label>
+                Phone
+                <input type="tel" name="phone" placeholder="(512) 555-1234" data-profile-field="phone" />
+              </label>
+              <label>
+                Upload photo
+                <input type="file" accept="image/*" data-profile-photo />
+              </label>
+            </div>
+            <label>
+              Bio / responsibilities
+              <textarea
+                name="bio"
+                rows="4"
+                placeholder="Public safety coordination, vendor ops, dispatch..."
+                data-profile-field="bio"
+              ></textarea>
+            </label>
+            <button type="submit" class="dash2-btn dash2-btn--solid">Save profile</button>
+            <p class="send-status" data-profile-status>Only your workspace sees this profile.</p>
+          </form>
+        </section>
+      </main>
+
+      <aside class="dash2-side" data-profile-preview>
+        <article class="dash2-card">
+          <header>
+            <strong>Profile preview</strong>
+          </header>
+          <div class="profile-card">
+            <div class="profile-avatar" data-profile-avatar>ME</div>
+            <div class="profile-meta">
+              <p data-profile-name>Add your name</p>
+              <small data-profile-meta>Organization + role</small>
+            </div>
+          </div>
+          <ul class="dash2-list">
+            <li>Shown on dispatches and vendor workflows.</li>
+            <li>Helps your team know who owns each plan.</li>
+          </ul>
+        </article>
+      </aside>
+    </div>
+
+    <script type="module">
+      const loadAuth = async () => {
+        try {
+          return await import('/auth.js');
+        } catch (error) {
+          return await import('./auth.js');
+        }
+      };
+      loadAuth().then((mod) => mod.initPrivate?.());
+    </script>
+  </body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MyEventScape — Vendor Directory</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/public/styles.css" />
+    <style>
+      @import url('styles.css');
+      @import url('/styles.css');
+      @import url('/public/styles.css');
+    </style>
+    <script defer src="script.js"></script>
+  </head>
+  <body class="dash-neo dash-neo--green">
+    <div class="dash2-shell dash2-shell--full dash2-shell--with-side">
+      <main class="dash2-main">
+        <header class="dash2-top">
+          <div class="dash2-top__left">
+            <nav class="dash2-top-links">
+              <a href="dashboards.html">Return to dashboard</a>
+            </nav>
+            <div class="dash2-search">
+              <button type="button">🔍</button>
+              <input type="search" placeholder="Search vendors, offerings..." />
+            </div>
+          </div>
+          <div class="dash2-user">
+            <button class="dash2-round" type="button">+</button>
+            <div class="dash2-user__meta">
+              <span class="dash2-avatar" data-profile-avatar-display>JT</span>
+              <div>
+                <strong data-profile-name-display>Jordan Ortiz</strong>
+                <span data-profile-meta-display>Operations Lead</span>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <section class="dash2-hero">
+          <div>
+            <h1>Vendor directory</h1>
+            <p>Every partner activation in one searchable feed for planners and safety reviewers.</p>
+          </div>
+          <div class="dash2-hero__actions">
+            <a class="dash2-btn dash2-btn--solid" href="vendor.html">Submit a new activation</a>
+            <a class="dash2-btn dash2-btn--ghost" href="map-entry.html">Open Map Lab</a>
+          </div>
+        </section>
+
+        <section class="dash2-kpis">
+          <article class="dash2-kpi dash2-kpi--accent">
+            <p>Active vendors</p>
+            <strong data-metric-vendors>0</strong>
+            <span>Synced this month</span>
+          </article>
+          <article class="dash2-kpi">
+            <p>Shared catalogs</p>
+            <strong>14</strong>
+            <span>In city workspace</span>
+          </article>
+          <article class="dash2-kpi">
+            <p>Pending reviews</p>
+            <strong>3</strong>
+            <span>Awaiting notes</span>
+          </article>
+        </section>
+
+        <section class="dash2-card">
+          <header>
+            <strong>Latest uploads</strong>
+          </header>
+          <ul class="vendor-directory-grid" data-vendor-directory>
+            <li class="vendor-empty">No vendor uploads yet.</li>
+          </ul>
+        </section>
+      </main>
+
+      <aside class="dash2-side">
+        <article class="dash2-card">
+          <header>
+            <strong>Map Lab handoff</strong>
+          </header>
+          <ul class="dash2-list">
+            <li>Copy vendor pins into the active plan.</li>
+            <li>Assign load-in windows for each crew.</li>
+            <li>Tag emergency access points.</li>
+          </ul>
+        </article>
+
+        <article class="dash2-card">
+          <header>
+            <strong>Coordinator notes</strong>
+          </header>
+          <ul class="dash2-list">
+            <li>Update power drops per vendor.</li>
+            <li>Confirm staging zones with safety.</li>
+            <li>Share revised layouts by 4 PM.</li>
+          </ul>
+        </article>
+      </aside>
+    </div>
+
+    <script type="module">
+      const loadAuth = async () => {
+        try {
+          return await import('/auth.js');
+        } catch (error) {
+          return await import('./auth.js');
+        }
+      };
+      loadAuth().then((mod) => mod.initPrivate?.());
+    </script>
+  </body>
+</html>

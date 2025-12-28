@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MyEventScape — Map Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="/public/styles.css" />
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.8/dist/umd/supabase.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+    <script>
+      window.SUPABASE_URL = window.SUPABASE_URL || '';
+      window.SUPABASE_ANON_KEY = window.SUPABASE_ANON_KEY || '';
+    </script>
+    <script defer src="script.js"></script>
+    <script type="module">
+      const loadAuth = async () => {
+        try {
+          return await import('/auth.js');
+        } catch (error) {
+          return await import('./auth.js');
+        }
+      };
+      loadAuth().then((mod) => mod.initPrivate?.());
+    </script>
+  </head>
+  <body class="map-body-oneplan">
+    <div class="map-shell">
+      <div class="map-topbar">
+        <a class="map-topbar__link" href="dashboards.html">Return to dashboard</a>
+        <a class="map-topbar__link" data-logout href="create-event.html">Log out</a>
+      </div>
+      <div id="city-map" class="map-shell__canvas"></div>
+      <div id="street-view" class="street-view"></div>
+
+      <aside class="oneplan-panel">
+        <div class="panel-tabs">
+          <button class="panel-tab is-active" data-panel-tab="objects">Add objects</button>
+          <button class="panel-tab" data-panel-tab="placed"
+            >Placed objects (<span data-pin-count>0</span>)</button
+          >
+        </div>
+
+        <div class="panel-plan">
+          <p>Active plan</p>
+          <strong data-plan-title-display>Untitled field plan</strong>
+        </div>
+
+        <p class="map-hint map-status" data-map-notice>Ready for updates.</p>
+
+        <div class="panel-view is-active" data-panel-view="objects">
+          <section class="panel-section">
+            <details open class="overlay-group">
+              <summary>Areas · Routes &amp; Access</summary>
+              <div class="overlay-items">
+                <button type="button" class="overlay-item" data-map-tool="crowd">
+                  <span class="object-dot object-dot--crowd"></span>
+                  <div>
+                    <strong>Crowd area</strong>
+                    <small>Gradient zones for density</small>
+                  </div>
+                </button>
+                <button type="button" class="overlay-item" data-map-tool="parking">
+                  <span class="object-dot object-dot--parking"></span>
+                  <div>
+                    <strong>Parking</strong>
+                    <small>Lots, garages, staging</small>
+                  </div>
+                </button>
+                <button type="button" class="overlay-item" data-map-tool="entry">
+                  <span class="object-dot object-dot--entry"></span>
+                  <div>
+                    <strong>Entry gate</strong>
+                    <small>Secure screenings</small>
+                  </div>
+                </button>
+                <button type="button" class="overlay-item" data-map-tool="exit">
+                  <span class="object-dot object-dot--exit"></span>
+                  <div>
+                    <strong>Exit</strong>
+                    <small>Egress + emergency</small>
+                  </div>
+                </button>
+                <button type="button" class="overlay-item" data-map-tool="barricade">
+                  <span class="object-dot object-dot--barricade"></span>
+                  <div>
+                    <strong>Barricade zone</strong>
+                    <small>Restricted corridors</small>
+                  </div>
+                </button>
+              </div>
+            </details>
+
+            <details open class="overlay-group">
+              <summary>Infrastructure</summary>
+              <div class="overlay-items overlay-items--compact">
+                <button type="button" class="overlay-item" data-map-tool="stage">
+                  <span class="object-dot object-dot--stage"></span>
+                  <div>
+                    <strong>Main stage</strong>
+                    <small>Performance footprint</small>
+                  </div>
+                </button>
+                <button type="button" class="overlay-item" data-map-tool="generator">
+                  <span class="object-dot object-dot--generator"></span>
+                  <div>
+                    <strong>Generator</strong>
+                    <small>Power drop</small>
+                  </div>
+                </button>
+                <button type="button" class="overlay-item" data-map-tool="lighting">
+                  <span class="object-dot object-dot--lighting"></span>
+                  <div>
+                    <strong>Lighting tower</strong>
+                    <small>Temporary lighting</small>
+                  </div>
+                </button>
+                <button type="button" class="overlay-item" data-map-tool="hydrant">
+                  <span class="object-dot object-dot--hydrant"></span>
+                  <div>
+                    <strong>Hydrant</strong>
+                    <small>Water resource</small>
+                  </div>
+                </button>
+                <button type="button" class="overlay-item" data-map-tool="wifi">
+                  <span class="object-dot object-dot--wifi"></span>
+                  <div>
+                    <strong>Wi-Fi hub</strong>
+                    <small>Connectivity</small>
+                  </div>
+                </button>
+                <button type="button" class="overlay-item" data-map-tool="info">
+                  <span class="object-dot object-dot--info"></span>
+                  <div>
+                    <strong>Info booth</strong>
+                    <small>Guest services</small>
+                  </div>
+                </button>
+              </div>
+            </details>
+
+            <details open class="overlay-group">
+              <summary>Workforce &amp; guest</summary>
+              <div class="overlay-items overlay-items--compact">
+                <button type="button" class="overlay-item" data-map-tool="medical">
+                  <span class="object-dot object-dot--medical"></span>
+                  <div>
+                    <strong>Medical tent</strong>
+                    <small>EMS + first aid</small>
+                  </div>
+                </button>
+                <button type="button" class="overlay-item" data-map-tool="restroom">
+                  <span class="object-dot object-dot--restroom"></span>
+                  <div>
+                    <strong>Restrooms</strong>
+                    <small>Portable rows</small>
+                  </div>
+                </button>
+                <button type="button" class="overlay-item" data-map-tool="food">
+                  <span class="object-dot object-dot--food"></span>
+                  <div>
+                    <strong>Food pod</strong>
+                    <small>Vendor cluster</small>
+                  </div>
+                </button>
+                <button type="button" class="overlay-item" data-map-tool="merch">
+                  <span class="object-dot object-dot--merch"></span>
+                  <div>
+                    <strong>Merch tent</strong>
+                    <small>Retail</small>
+                  </div>
+                </button>
+                <button type="button" class="overlay-item" data-map-tool="ops">
+                  <span class="object-dot object-dot--ops"></span>
+                  <div>
+                    <strong>Ops HQ</strong>
+                    <small>Command trailer</small>
+                  </div>
+                </button>
+                <button type="button" class="overlay-item" data-map-tool="checkin">
+                  <span class="object-dot object-dot--checkin"></span>
+                  <div>
+                    <strong>Check-in</strong>
+                    <small>Ticketing &amp; wristband</small>
+                  </div>
+                </button>
+              </div>
+            </details>
+
+            <details open class="overlay-group">
+              <summary>Annotations &amp; text</summary>
+              <div class="overlay-items">
+                <button type="button" class="overlay-item" data-map-tool="label">
+                  <span class="object-dot object-dot--label"></span>
+                  <div>
+                    <strong>Text label</strong>
+                    <small>Drop Zone names, arrows, callouts</small>
+                  </div>
+                </button>
+              </div>
+            </details>
+          </section>
+
+          <section class="overlay-section">
+            <h4>Vendor contributions</h4>
+            <p class="map-hint">Pins pushed from partner portal.</p>
+            <ul class="vendor-pin-list" data-vendor-map>
+              <li class="vendor-empty">Coming soon.</li>
+            </ul>
+            <p class="map-link">Coming soon.</p>
+          </section>
+
+        </div>
+
+        <div class="panel-view" data-panel-view="placed">
+          <section class="overlay-section overlay-section--placed">
+            <div class="placed-card">
+              <div class="placed-card__header">
+                <div>
+                  <h4>Placed objects</h4>
+                  <p class="map-hint">Select any item to jump to it on the map.</p>
+                </div>
+                <button type="button" class="map-key__clear map-key__clear--link" data-map-legend-clear>Clear legend</button>
+              </div>
+              <div class="placed-card__body">
+                <div class="placed-card__lists">
+                  <ul class="pin-drawer__list" data-pin-list>
+                    <li class="pin-empty" data-pin-empty>
+                      <strong>No planner objects yet.</strong>
+                      <p>Use “Add objects” to start drawing — they’ll show up here.</p>
+                    </li>
+                  </ul>
+                  <div class="map-key map-key--inline" data-map-legend>
+                    <div class="map-key__header">
+                      <strong>Map legend</strong>
+                    </div>
+                    <ul class="map-key__list" data-map-legend-list>
+                      <li class="map-key__empty">Select an object to see it here.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </aside>
+
+      <div class="oneplan-toolbar">
+        <button class="toolbar-chip" data-map-action="undo" disabled>Undo</button>
+        <button class="toolbar-chip" data-map-action="redo" disabled>Redo</button>
+        <button class="toolbar-chip" data-map-action="toggle-freeze">Lock</button>
+        <button class="toolbar-chip" data-map-action="street-view">Street</button>
+        <div class="toolbar-group">
+          <button class="toolbar-chip is-active" data-map-type="roadmap">Map</button>
+          <button class="toolbar-chip" data-map-type="satellite">Satellite</button>
+        </div>
+        <button class="toolbar-chip toolbar-chip--primary" data-map-share>Share</button>
+        <button class="toolbar-chip toolbar-chip--outline" data-map-export>Export</button>
+      </div>
+
+      <aside class="inspector" data-inspector>
+        <div class="inspector__header">
+          <div>
+            <p class="inspector__eyebrow">Inspector</p>
+            <strong data-inspector-title>No object selected</strong>
+          </div>
+          <button type="button" class="inspector__close" data-inspector-clear>&times;</button>
+        </div>
+        <div class="inspector__body">
+          <label class="inspector__field">
+            Fill color
+            <input type="color" value="#6f68ff" data-inspector-color />
+          </label>
+          <label class="inspector__field">
+            Fill opacity
+            <input type="range" min="0" max="100" step="5" value="50" data-inspector-opacity disabled />
+          </label>
+          <label class="inspector__field inspector__field--label-size" style="display:none;">
+            Label size
+            <input type="range" min="0.6" max="2" step="0.1" value="1" data-inspector-label-size />
+          </label>
+          <label class="inspector__field inspector__field--rotation">
+            Rotation
+            <div class="inspector__rotation">
+              <input type="range" min="0" max="360" step="1" value="0" data-inspector-rotation />
+              <span data-inspector-rotation-label>0°</span>
+            </div>
+          </label>
+          <div class="inspector__dimensions" data-inspector-dimensions>
+            <label>
+              Length (m)
+              <input type="number" min="1" value="10" data-inspector-length />
+            </label>
+            <label>
+              Width (m)
+              <input type="number" min="1" value="10" data-inspector-width />
+            </label>
+          </div>
+        </div>
+        <p class="inspector__empty" data-inspector-empty>Select a rectangular area to edit styling.</p>
+      </aside>
+
+    </div>
+
+    <div class="map-modal" data-modal="export">
+      <div class="map-modal__card">
+        <button type="button" class="map-modal__close" data-modal-close>&times;</button>
+        <h3>Export current plan</h3>
+        <p>Capture the live map (without the planning UI) as a PDF snapshot or send it straight to print.</p>
+        <form data-export-form>
+          <label>
+            Plan title
+            <input type="text" data-export-title placeholder="Field plan title" />
+          </label>
+          <label>
+            Date
+            <input type="date" data-export-date />
+          </label>
+          <div class="map-modal__actions map-modal__actions--split">
+            <button type="button" class="btn btn--ghost" data-map-export-print>Print map</button>
+            <div class="map-modal__actions-right">
+              <button type="button" class="btn btn--ghost" data-modal-close>Cancel</button>
+              <button type="submit" class="btn btn--primary">Generate PDF</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="map-modal" data-modal="import">
+      <div class="map-modal__card map-modal__card--wide">
+        <button type="button" class="map-modal__close" data-modal-close>&times;</button>
+        <h3>Import saved plan</h3>
+        <p>Choose any saved plan to load and continue editing.</p>
+        <ul class="import-list" data-import-list>
+          <li class="import-empty">No saved plans yet — create one in the panel.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="map-modal" data-modal="share">
+      <div class="map-modal__card">
+        <button type="button" class="map-modal__close" data-modal-close>&times;</button>
+        <h3>Save &amp; share plan</h3>
+        <p>Name your current map before sharing it with teammates or dispatching.</p>
+        <div class="share-form">
+          <label>
+            Plan name
+            <input type="text" data-plan-title placeholder="e.g., Downtown Parade Ops" />
+          </label>
+          <p class="plan-save-status" data-plan-save-status>Give your plan a clear label for the dashboard.</p>
+        </div>
+        <div class="map-modal__actions map-modal__actions--split">
+          <button type="button" class="btn btn--ghost" data-modal-close>Cancel</button>
+          <button type="button" class="btn btn--primary" data-map-action="save-plan">Save plan</button>
+        </div>
+      </div>
+    </div>
+
+
+    <script
+      async
+      defer
+      src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBtvp1K9eA_1fkgXIjMeMR17bj6OC0wSRc&libraries=drawing,geometry&callback=initMap"
+    ></script>
+  </body>
+</html>

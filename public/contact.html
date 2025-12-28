@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MyEventScape — Contact</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="/public/styles.css" />
+  </head>
+  <body class="site-v2">
+    <div class="v2-bg-glow"></div>
+    <div class="v2-shell">
+      <header class="v2-header">
+        <a class="v2-logo" href="index.html">MyEventScape</a>
+        <nav class="v2-nav">
+          <a href="index.html">Home</a>
+          <a href="index.html#platform">Platform</a>
+          <a href="pricing.html">Pricing</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <div class="v2-actions">
+          <a class="v2-pill" href="create-event.html">Log in</a>
+          <a class="v2-btn v2-btn--primary" href="contact.html">Get a demo</a>
+        </div>
+      </header>
+
+      <main>
+        <section class="v2-hero">
+          <div>
+            <span class="v2-hero__tag">Talk to the team</span>
+            <h1>We help cities launch smarter field ops.</h1>
+            <p>Book a working session, ask about pilots, or get vendor onboarding support.</p>
+            <div class="v2-hero__actions">
+              <a class="v2-btn v2-btn--primary" href="mailto:hello@myeventscape.com">Email the team</a>
+              <a class="v2-btn v2-btn--ghost" href="tel:+15125551020">Call (512) 555-1020</a>
+            </div>
+          </div>
+          <div class="v2-card">
+            <h3>Response times</h3>
+            <p>We reply within one business day for most requests.</p>
+            <ul class="portal-list">
+              <li>General: hello@myeventscape.com</li>
+              <li>Vendors: vendors@myeventscape.com</li>
+              <li>Safety: safety@myeventscape.com</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="v2-section">
+          <div class="v2-grid">
+            <article class="v2-card">
+              <h3>General inquiries</h3>
+              <p>hello@myeventscape.com</p>
+              <p>+1 (512) 555-1020</p>
+            </article>
+            <article class="v2-card">
+              <h3>Vendor success</h3>
+              <p>vendors@myeventscape.com</p>
+              <p>+1 (415) 555-1204</p>
+            </article>
+            <article class="v2-card">
+              <h3>Public safety desk</h3>
+              <p>safety@myeventscape.com</p>
+              <p>+1 (646) 555-2030</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="v2-section">
+          <div class="v2-card">
+            <h2>Send us a note</h2>
+            <form class="portal-form" id="contact-form">
+              <div class="form-grid">
+                <label>
+                  Name
+                  <input type="text" name="name" required />
+                </label>
+                <label>
+                  Email
+                  <input type="email" name="email" required />
+                </label>
+                <label>
+                  Organization
+                  <input type="text" name="org" />
+                </label>
+              </div>
+              <label>
+                Message
+                <textarea name="message" rows="4" placeholder="Tell us what you're planning."></textarea>
+              </label>
+              <button type="submit" class="v2-btn v2-btn--primary">Send message</button>
+              <p class="send-status" data-contact-status>We typically reply in under 24 hours.</p>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <footer class="v2-footer">
+        <div>
+          <strong>MyEventScape</strong>
+          <p>Command intelligence for public events, vendors, and safety operations.</p>
+        </div>
+        <div>
+          <a href="pricing.html">Pricing</a>
+          <br />
+          <a href="vendor-directory.html">Vendor directory</a>
+          <br />
+          <a href="create-event.html">Log in</a>
+        </div>
+        <div>
+          <a href="safety.html">Public safety</a>
+          <br />
+          <a href="vendor.html">Vendor workspace</a>
+          <br />
+          <a href="map-entry.html">Map Lab</a>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      const contactForm = document.getElementById('contact-form');
+      contactForm?.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const status = document.querySelector('[data-contact-status]');
+        if (status) status.textContent = 'Message sent! We will respond shortly.';
+        contactForm.reset();
+      });
+    </script>
+  </body>
+</html>

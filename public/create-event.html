@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MyEventScape — Log in</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="/styles.css" />
+    <style>
+      @import url('styles.css');
+      @import url('/styles.css');
+    </style>
+  </head>
+  <body class="login-v3">
+    <div class="login-frame">
+      <div class="login-panel">
+        <div class="login-panel__header">
+          <a class="login-brand" href="index.html">MyEventScape</a>
+          <span class="login-dot"></span>
+          <span class="login-meta">Command portal</span>
+        </div>
+        <h1>Sign in</h1>
+        <p class="login-switch">
+          <span>Don’t have an account?</span>
+          <a class="login-link" href="create-account.html">Create account</a>
+        </p>
+        <form class="login-form is-active" id="login-form" data-auth-panel="signin">
+          <label>
+            Email
+            <input type="email" name="email" placeholder="you@agency.gov" required />
+          </label>
+          <label>
+            Password
+            <input type="password" name="password" placeholder="••••••••" required />
+          </label>
+          <div class="login-row">
+            <label class="login-check">
+              <input type="checkbox" name="remember" checked />
+              Remember for 30 days
+            </label>
+            <a class="login-link" href="#">Forgot password</a>
+          </div>
+          <button type="submit" class="login-btn login-btn--primary">Sign in</button>
+          <button type="button" class="login-btn login-btn--ghost" data-google-login>Sign in with Google</button>
+          <p class="send-status" data-auth-status>Use your agency credentials to continue.</p>
+        </form>
+      </div>
+      <div class="login-art">
+        <div class="login-orb"></div>
+        <div class="login-shadow"></div>
+        <div class="login-card">
+          <h3>Secure + fast</h3>
+          <p>Map Lab, vendor routing, and public safety workflows in one place.</p>
+        </div>
+      </div>
+    </div>
+
+    <script type="module">
+      const loadAuth = async () => {
+        try {
+          return await import('/auth.js');
+        } catch (error) {
+          return await import('./auth.js');
+        }
+      };
+      loadAuth().then((mod) => {
+        mod.initLogin?.();
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MyEventScape — Pricing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/public/styles.css" />
+    <style>
+      @import url('styles.css');
+      @import url('/styles.css');
+      @import url('/public/styles.css');
+    </style>
+  </head>
+  <body class="site-v2 pricing-v3">
+    <div class="pricing-glow"></div>
+    <div class="v2-shell">
+      <header class="v2-header">
+        <a class="v2-logo" href="index.html">MyEventScape</a>
+        <nav class="v2-nav">
+          <a href="index.html">Home</a>
+          <a href="index.html#platform">Platform</a>
+          <a href="pricing.html">Pricing</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <div class="v2-actions">
+          <a class="v2-pill" href="create-event.html">Log in</a>
+          <a class="v2-btn v2-btn--primary" href="contact.html">Get a demo</a>
+        </div>
+      </header>
+
+      <main class="pricing-shell">
+        <section class="pricing-hero">
+          <span class="pricing-tag">Pricing</span>
+          <h1>Choose the plan built for your operation.</h1>
+          <p>Pick a base plan, then tailor it to the number of events, agencies, and approvals you manage.</p>
+          <div class="pricing-toggle">
+            <button class="is-active" type="button" data-price-toggle="monthly">Monthly</button>
+            <button type="button" data-price-toggle="annual">Annual (save 20%)</button>
+          </div>
+        </section>
+
+        <section class="pricing-grid">
+          <article class="pricing-card">
+            <div class="pricing-pill">Core</div>
+            <h2>Field Ops</h2>
+            <p class="pricing-copy">Best for single-team event operations and pilot programs.</p>
+            <div class="pricing-price" data-price data-monthly="Free" data-annual="Free">Free</div>
+            <ul>
+              <li>3 active plans</li>
+              <li>Vendor intake + directory</li>
+              <li>Basic permit workflow</li>
+              <li>Email + chat support</li>
+            </ul>
+            <a class="pricing-cta" href="create-account.html">Get started</a>
+          </article>
+
+          <article class="pricing-card pricing-card--highlight">
+            <div class="pricing-pill">Command</div>
+            <h2>Agency Pro</h2>
+            <p class="pricing-copy">For multi-agency operations running concurrent events.</p>
+            <div class="pricing-price" data-price data-monthly="$420" data-annual="$4,032">$420<span>/month</span></div>
+            <ul>
+              <li>15 active plans</li>
+              <li>Permit automation + dispatch</li>
+              <li>Vendor + safety routing</li>
+              <li>Priority success manager</li>
+            </ul>
+            <a class="pricing-cta pricing-cta--dark" href="create-account.html">Get started</a>
+          </article>
+
+          <article class="pricing-card pricing-card--tint">
+            <div class="pricing-pill">Custom</div>
+            <h2>Enterprise</h2>
+            <p class="pricing-copy">Tailored deployments, integrations, and city-wide rollouts.</p>
+            <div class="pricing-price" data-price data-monthly="Let’s talk" data-annual="Let’s talk">Let’s talk</div>
+            <ul>
+              <li>Unlimited plans</li>
+              <li>Custom data connectors</li>
+              <li>Dedicated security review</li>
+              <li>White-glove onboarding</li>
+            </ul>
+            <a class="pricing-cta pricing-cta--dark" href="create-account.html">Book a call</a>
+          </article>
+        </section>
+      </main>
+
+      <footer class="v2-footer">
+        <div>
+          <strong>MyEventScape</strong>
+          <p>Command intelligence for public events, vendors, and safety operations.</p>
+        </div>
+        <div>
+          <a href="index.html">Home</a>
+          <br />
+          <a href="contact.html">Contact</a>
+          <br />
+        </div>
+        <div>
+          <br />
+          <a href="create-event.html">Log in</a>
+          <br />
+        </div>
+      </footer>
+    </div>
+    <script>
+      const priceButtons = document.querySelectorAll('[data-price-toggle]');
+      const priceEls = document.querySelectorAll('[data-price]');
+      const updatePrices = (mode) => {
+        priceEls.forEach((el) => {
+          const value = el.dataset[mode];
+          if (!value) return;
+          if (value === 'Free' || value === "Let’s talk") {
+            el.textContent = value;
+          } else {
+            el.innerHTML = `${value}<span>/${mode === 'monthly' ? 'month' : 'year'}</span>`;
+          }
+        });
+      };
+      priceButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          priceButtons.forEach((b) => b.classList.toggle('is-active', b === btn));
+          updatePrices(btn.dataset.priceToggle);
+        });
+      });
+    </script>
+  </body>
+</html>

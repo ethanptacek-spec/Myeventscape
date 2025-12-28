@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MyEventScape — Create account</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/public/styles.css" />
+    <style>
+      @import url('styles.css');
+      @import url('/styles.css');
+      @import url('/public/styles.css');
+    </style>
+  </head>
+  <body class="login-v3">
+    <div class="login-frame">
+      <div class="login-panel">
+        <div class="login-panel__header">
+          <a class="login-brand" href="index.html">MyEventScape</a>
+          <span class="login-dot"></span>
+          <span class="login-meta">Create account</span>
+        </div>
+        <h1>Create account</h1>
+        <p class="login-switch">
+          Already have an account?
+          <a class="login-link" href="create-event.html">Sign in</a>
+        </p>
+        <form class="login-form is-active" id="signup-form">
+          <label>
+            Full name
+            <input type="text" name="name" placeholder="Jordan Ortiz" required />
+          </label>
+          <label>
+            Organization
+            <input type="text" name="org" placeholder="City of Austin" required />
+          </label>
+          <label>
+            Role / title
+            <input type="text" name="role" placeholder="Operations Lead" />
+          </label>
+          <label>
+            Phone
+            <input type="tel" name="phone" placeholder="(512) 555-1234" />
+          </label>
+          <label>
+            Work email
+            <input type="email" name="email" placeholder="you@agency.gov" required />
+          </label>
+          <label>
+            Password
+            <input type="password" name="password" placeholder="Create a password" required />
+          </label>
+          <label>
+            Confirm password
+            <input type="password" name="confirm" placeholder="Repeat your password" required />
+          </label>
+          <button type="submit" class="login-btn login-btn--primary">Create account</button>
+          <p class="send-status" data-auth-status>Create your account to access the command portal.</p>
+        </form>
+      </div>
+      <div class="login-visual">
+        <div class="v2-card">
+          <h3>Get started fast</h3>
+          <ul class="portal-list">
+            <li>Map Lab planning</li>
+            <li>Vendor + safety routing</li>
+            <li>Dispatch-ready briefs</li>
+          </ul>
+        </div>
+        <div class="v2-card v2-card--accent">
+          <h3>Secure access</h3>
+          <p>Role-based access, audit trails, and compliance-ready workflows.</p>
+        </div>
+      </div>
+    </div>
+
+    <script type="module">
+      const loadAuth = async () => {
+        try {
+          return await import('/auth.js');
+        } catch (error) {
+          return await import('./auth.js');
+        }
+      };
+      loadAuth().then((mod) => mod.initLogin?.({ formSelector: '#signup-form', signupSelector: '#signup-form' }));
+    </script>
+  </body>
+</html>

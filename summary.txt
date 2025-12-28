@@ -1,0 +1,1 @@
+- theme toggle buttons removed from all marketing pages and styles cleaned up.

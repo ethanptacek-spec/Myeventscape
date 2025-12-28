@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MyEventScape — Start Map Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/public/styles.css" />
+    <style>
+      @import url('styles.css');
+      @import url('/styles.css');
+      @import url('/public/styles.css');
+    </style>
+  </head>
+  <body class="dash-neo dash-neo--green">
+    <div class="dash2-shell dash2-shell--full">
+      <main class="dash2-main">
+        <header class="dash2-top">
+          <div class="dash2-top__left">
+            <nav class="dash2-top-links">
+              <a href="dashboards.html">Return to dashboard</a>
+            </nav>
+        
+          </div>
+   
+            </div>
+          </div>
+        </header>
+
+        <section class="dash2-hero">
+          <div>
+            <h1>Map Lab setup</h1>
+            <p>Name your event and set the location to center the map.</p>
+          </div>
+        </section>
+
+        <section class="dash2-card map-entry-setup">
+          <header>
+            <strong>Event setup</strong>
+          </header>
+          <form class="dash2-form" id="map-entry-form">
+            <div class="dash2-form__grid">
+              <label>
+                Event name
+                <input type="text" name="eventName" placeholder="Take the Walk" required />
+              </label>
+              <label>
+                Address or area
+                <input type="text" name="location" placeholder="Austin, MN or 200 Congress Ave" required />
+              </label>
+              <label>
+                Event date
+                <input type="text" name="eventDate" placeholder="Sept 14, 2025" />
+              </label>
+              <label>
+                Organizer
+                <input type="text" name="organizer" placeholder="City of Minneapolis" />
+              </label>
+            </div>
+            <label>
+            Notes
+              <textarea name="notes" rows="4" placeholder="Foot traffic targets, staging notes, VIP access."></textarea>
+            </label>
+            <button type="submit" class="dash2-btn dash2-btn--solid">Launch Map Lab</button>
+        
+          </form>
+        </section>
+
+        <section class="dash2-card map-entry-support">
+          <header>
+            <strong>Before you launch</strong>
+          </header>
+          <ul class="dash2-list">
+            <li>Use a city or street address to pre-center the map.</li>
+            <li>Save the plan once you place your first objects.</li>
+            <li>Invite vendors after the layout is approved.</li>
+          </ul>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const form = document.getElementById('map-entry-form');
+      form?.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const data = new FormData(form);
+        const eventName = (data.get('eventName') || '').trim();
+        const eventDate = (data.get('eventDate') || '').trim();
+        const location = (data.get('location') || '').trim();
+        if (!eventName || !location) return;
+        const params = new URLSearchParams({ eventName, location });
+        if (eventDate) params.set('eventDate', eventDate);
+        window.location.href = `map.html?${params.toString()}`;
+      });
+    </script>
+    <script type="module">
+      const loadAuth = async () => {
+        try {
+          return await import('/auth.js');
+        } catch (error) {
+          return await import('./auth.js');
+        }
+      };
+      loadAuth().then((mod) => mod.initPrivate?.());
+    </script>
+  </body>
+</html>
