@@ -20,69 +20,78 @@
     </style>
   </head>
   <body class="dash-neo dash-neo--green">
-    <div class="dash2-shell dash2-shell--full">
-      <main class="dash2-main">
-        <header class="dash2-top">
-          <div class="dash2-top__left">
-            <nav class="dash2-top-links">
-              <a href="dashboards.html">Return to dashboard</a>
-            </nav>
-        
-          </div>
-   
-            </div>
+    <div class="dash2-shell dash2-shell--full map-entry-page">
+      <main class="dash2-main map-entry-main">
+        <header class="map-entry-header">
+          <a class="map-entry-back" href="dashboards.html">Return to dashboard</a>
+          <div class="map-entry-title">
+            <span class="map-entry-kicker">Map Lab setup</span>
+            <h1>Launch your event map</h1>
+            <p>Name the event and set a location to center the map. You can refine routes and pin details after launch.</p>
           </div>
         </header>
 
-        <section class="dash2-hero">
-          <div>
-            <h1>Map Lab setup</h1>
-            <p>Name your event and set the location to center the map.</p>
-          </div>
-        </section>
+        <div class="map-entry-grid">
+          <section class="dash2-card map-entry-setup">
+            <header>
+              <strong>Event details</strong>
+              <span class="map-entry-subtitle">Used to label your plan and positioning.</span>
+            </header>
+            <form class="dash2-form" id="map-entry-form">
+              <div class="dash2-form__grid">
+                <label>
+                  Event name
+                  <input type="text" name="eventName" placeholder="Take the Walk" required />
+                </label>
+                <label>
+                  Address or area
+                  <input type="text" name="location" placeholder="Austin, MN or 200 Congress Ave" required />
+                </label>
+                <label>
+                  Event date
+                  <input type="text" name="eventDate" placeholder="Sept 14, 2025" />
+                </label>
+                <label>
+                  Organizer
+                  <input type="text" name="organizer" placeholder="City of Minneapolis" />
+                </label>
+              </div>
+              <label>
+                Notes
+                <textarea name="notes" rows="4" placeholder="Foot traffic targets, staging notes, VIP access."></textarea>
+              </label>
+              <div class="map-entry-actions">
+                <button type="submit" class="dash2-btn dash2-btn--solid">Launch Map Lab</button>
+                <span class="map-entry-note">Launch opens the live map with your settings prefilled.</span>
+              </div>
+            </form>
+          </section>
 
-        <section class="dash2-card map-entry-setup">
-          <header>
-            <strong>Event setup</strong>
-          </header>
-          <form class="dash2-form" id="map-entry-form">
-            <div class="dash2-form__grid">
-              <label>
-                Event name
-                <input type="text" name="eventName" placeholder="Take the Walk" required />
-              </label>
-              <label>
-                Address or area
-                <input type="text" name="location" placeholder="Austin, MN or 200 Congress Ave" required />
-              </label>
-              <label>
-                Event date
-                <input type="text" name="eventDate" placeholder="Sept 14, 2025" />
-              </label>
-              <label>
-                Organizer
-                <input type="text" name="organizer" placeholder="City of Minneapolis" />
-              </label>
-            </div>
-            <label>
-            Notes
-              <textarea name="notes" rows="4" placeholder="Foot traffic targets, staging notes, VIP access."></textarea>
-            </label>
-            <button type="submit" class="dash2-btn dash2-btn--solid">Launch Map Lab</button>
-        
-          </form>
-        </section>
+          <aside class="map-entry-side">
+            <section class="dash2-card map-entry-preview">
+              <header>
+                <strong>Plan overview</strong>
+                <span class="map-entry-subtitle">What happens next</span>
+              </header>
+              <ul>
+                <li>Center the map and drop initial pins.</li>
+                <li>Save the plan and share with your team.</li>
+                <li>Invite vendors once routing is approved.</li>
+              </ul>
+            </section>
 
-        <section class="dash2-card map-entry-support">
-          <header>
-            <strong>Before you launch</strong>
-          </header>
-          <ul class="dash2-list">
-            <li>Use a city or street address to pre-center the map.</li>
-            <li>Save the plan once you place your first objects.</li>
-            <li>Invite vendors after the layout is approved.</li>
-          </ul>
-        </section>
+            <section class="dash2-card map-entry-support">
+              <header>
+                <strong>Before you launch</strong>
+              </header>
+              <ul class="dash2-list">
+                <li>Use a city or street address to pre-center the map.</li>
+                <li>Save the plan once you place your first objects.</li>
+                <li>Invite vendors after the layout is approved.</li>
+              </ul>
+            </section>
+          </aside>
+        </div>
       </main>
     </div>
 

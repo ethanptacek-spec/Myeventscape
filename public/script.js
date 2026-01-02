@@ -524,6 +524,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (pinListEl) {
     pinListEl.addEventListener('click', (event) => {
+      const confirmBtn = event.target.closest('[data-pin-confirm]');
+      if (confirmBtn) {
+        removePinByIndex(Number(confirmBtn.dataset.pinConfirm));
+        return;
+      }
+      const deleteBtn = event.target.closest('[data-pin-delete]');
+      if (deleteBtn) {
+        const item = deleteBtn.closest('.pin-drawer__item');
+        if (item) item.classList.add('is-confirming');
+        return;
+      }
       const target = event.target.closest('[data-pin-index]');
       if (!target) return;
       focusPin(Number(target.dataset.pinIndex));
@@ -748,7 +759,10 @@ function getWidgets() {
     const raw = localStorage.getItem(storageKey(WIDGET_STORAGE_KEY));
     if (!raw) return [];
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
+    if (!Array.isArray(parsed)) return [];
+    const trimmed = parsed.slice(0, 3);
+    if (trimmed.length !== parsed.length) setStoredPlans(trimmed);
+    return trimmed;
   } catch (error) {
     console.warn('Failed to parse widgets', error);
     return [];
@@ -1189,10 +1203,40 @@ function renderPinList() {
       item.appendChild(thumb);
     }
     const meta = document.createElement('div');
-    meta.innerHTML = `<strong>${escapeHtml(pin.name)}</strong><span style="color: var(--muted); font-size: 0.85rem;">${pin.caption ? escapeHtml(pin.caption) : 'No description'}</span>`;
+    meta.className = 'pin-drawer__meta';
+    meta.innerHTML = `<strong>${escapeHtml(pin.name)}</strong><span>${pin.caption ? escapeHtml(pin.caption) : 'No description'}</span>`;
     item.appendChild(meta);
-  pinListEl.appendChild(item);
+
+    const actions = document.createElement('div');
+    actions.className = 'pin-drawer__actions';
+    const deleteBtn = document.createElement('button');
+    deleteBtn.type = 'button';
+    deleteBtn.className = 'pin-drawer__delete';
+    deleteBtn.dataset.pinDelete = index;
+    deleteBtn.setAttribute('aria-label', 'Delete item');
+    deleteBtn.innerHTML =
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l1 2h4v2H4V5h4l1-2zm1 6h2v9h-2V9zm4 0h2v9h-2V9zM7 9h2v9H7V9z"/></svg>';
+    const confirmBtn = document.createElement('button');
+    confirmBtn.type = 'button';
+    confirmBtn.className = 'pin-drawer__confirm';
+    confirmBtn.dataset.pinConfirm = index;
+    confirmBtn.textContent = 'Confirm Delete';
+    actions.appendChild(deleteBtn);
+    actions.appendChild(confirmBtn);
+    item.appendChild(actions);
+
+    pinListEl.appendChild(item);
   });
+}
+
+function removePinByIndex(index) {
+  const pin = pinRegistry[index];
+  if (!pin) return;
+  if (pin.marker) pin.marker.setMap(null);
+  pinRegistry.splice(index, 1);
+  renderPinList();
+  if (!historySuspended) pushMapHistory();
+  updateMapNotice(`Removed ${pin.name}.`);
 }
 
 function getPlacedObjectCount() {
@@ -1264,7 +1308,7 @@ function renderSavedPlanHistory() {
     li.innerHTML = `
       <div class="plan-history__meta">
         <strong>${escapeHtml(plan.name)}</strong>
-        <span>${escapeHtml(plan.code || '—')} · ${formatTimestamp(plan.savedAt)}</span>
+        <span>${formatTimestamp(plan.savedAt)}</span>
       </div>
       <button type="button" class="plan-history__load" data-plan-load="${plan.id}">Load</button>
     `;
@@ -1295,9 +1339,9 @@ function renderPlanOptions() {
     wrapper.dataset.planId = plan.id;
     wrapper.innerHTML = `
       <input type="radio" name="plan" ${plan.id === selectedPlanId ? 'checked' : ''} />
-      <div>
+      <div class="plan-option__info">
         <strong>${escapeHtml(plan.name)}</strong>
-        <p style="color: var(--muted); font-size: 0.85rem;">${escapeHtml(plan.code || '—')} · ${plan.pinCount} object(s) · ${formatTimestamp(plan.savedAt)}</p>
+        <span class="plan-option__time">${formatTimestamp(plan.savedAt)}</span>
       </div>
     `;
     planListContainer.appendChild(wrapper);
@@ -1322,14 +1366,9 @@ function selectPlan(planId) {
     updatePlanOpenButton(null);
     return;
   }
-  const pinsPreview = plan.pins
-    .slice(0, 3)
-    .map((pin) => `• ${escapeHtml(pin.name)}${pin.caption ? ` — ${escapeHtml(pin.caption)}` : ''}`)
-    .join('<br />');
   planDetailEl.innerHTML = `
     <p><strong>${escapeHtml(plan.name)}</strong></p>
-    <p>${escapeHtml(plan.code || '—')} · ${plan.pinCount} object(s) captured ${formatTimestamp(plan.savedAt)}.</p>
-    ${pinsPreview ? `<p>${pinsPreview}</p>` : ''}
+    <p class="plan-detail__time">${formatTimestamp(plan.savedAt)}</p>
   `;
   updatePlanOpenButton(plan);
 }
@@ -1405,8 +1444,7 @@ function updatePlanSnapshot() {
   } else {
     planLatestTitle.textContent = latest.name;
     planLatestCount.textContent = String(latest.pinCount);
-    const codeLabel = latest.code ? `${latest.code} · ` : '';
-    planLatestTime.textContent = `${codeLabel}${formatTimestamp(latest.savedAt)}`;
+    planLatestTime.textContent = formatTimestamp(latest.savedAt);
   }
 }
 
@@ -1474,7 +1512,7 @@ function upsertPlan(planPayload) {
   const filtered = getStoredPlans().filter(
     (plan) => plan.id !== planPayload.id && normalizePlanName(plan.name) !== normalized
   );
-  return [planPayload, ...filtered].slice(0, 20);
+  return [planPayload, ...filtered].slice(0, 3);
 }
 
 function handleVendorSubmit(event) {
@@ -1824,7 +1862,8 @@ function getStoredPlans() {
 
 function setStoredPlans(plans) {
   try {
-    localStorage.setItem(storageKey(PLAN_STORAGE_KEY), JSON.stringify(plans));
+    const trimmed = Array.isArray(plans) ? plans.slice(0, 3) : [];
+    localStorage.setItem(storageKey(PLAN_STORAGE_KEY), JSON.stringify(trimmed));
   } catch (error) {
     console.warn('Failed to save plans', error);
   }
@@ -2770,7 +2809,7 @@ function renderImportList() {
     li.className = 'import-item';
     li.innerHTML = `
       <strong>${escapeHtml(plan.name)}</strong>
-      <span style="color:#7a7f95; font-size:0.85rem;">${plan.pinCount} object(s) · ${formatTimestamp(plan.savedAt)}</span>
+      <span style="color:#7a7f95; font-size:0.85rem;">${formatTimestamp(plan.savedAt)}</span>
       <div class="import-item__actions">
         <button type="button" class="import-item__edit" data-import-plan="${plan.id}">Load plan</button>
       </div>
@@ -2946,8 +2985,8 @@ function loadPlanPins(plan) {
   } else if (plan.pins?.length) {
     mapInstance.panTo(plan.pins[0].position);
   }
-  if (planTitleInput) planTitleInput.value = `${plan.name} (loaded)`;
-  setPlanSaveStatus(`Loaded ${plan.name}. Adjust placements and save to version.`);
+  if (planTitleInput) planTitleInput.value = plan.name;
+  setPlanSaveStatus(`Loaded ${plan.name}.`);
   pushMapHistory();
 }
 
@@ -2965,8 +3004,8 @@ function loadPlanById(planId) {
   if (plan.overlays || plan.entries) {
     restoreMapState({ pins: plan.pins || [], overlays: plan.overlays || plan.entries || [] });
     fitMapToPins(plan.pins || []);
-    if (planTitleInput) planTitleInput.value = `${plan.name} (loaded)`;
-    setPlanSaveStatus(`Loaded ${plan.name}. Adjust placements and save to version.`);
+    if (planTitleInput) planTitleInput.value = plan.name;
+    setPlanSaveStatus(`Loaded ${plan.name}.`);
     pushMapHistory();
   } else {
     loadPlanPins(plan);
