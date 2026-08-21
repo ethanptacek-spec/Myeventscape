@@ -36,28 +36,48 @@ function setAuthUid(uid) {
   window.__AUTH_UID = uid;
 }
 
+function setStatus(statusEl, message, state) {
+  if (!statusEl) return;
+  statusEl.textContent = message;
+  if (state) {
+    statusEl.dataset.state = state;
+  } else {
+    delete statusEl.dataset.state;
+  }
+}
+
+function setBusy(form, busy) {
+  const btn = form?.querySelector('[type="submit"]');
+  if (btn) btn.disabled = busy;
+}
+
 export function initLogin({ formSelector = '#login-form', signupSelector = '#signup-form', redirectTo = 'dashboards.html' } = {}) {
   const form = document.querySelector(formSelector);
   const signupForm = document.querySelector(signupSelector);
   const statusEl = document.querySelector('[data-auth-status]');
   const googleBtn = document.querySelector('[data-google-login]');
-  if (!form) return;
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    const data = new FormData(form);
-    const email = (data.get('email') || '').toString().trim();
-    const password = (data.get('password') || '').toString().trim();
-    if (!email || !password) return;
-    if (statusEl) statusEl.textContent = 'Signing in...';
-    try {
-      await signInWithEmailAndPassword(auth, email, password);
-      setAuthUid(auth.currentUser?.uid || 'unknown');
-      window.location.href = redirectTo;
-    } catch (error) {
-      if (statusEl) statusEl.textContent = 'Login failed. Check your credentials and try again.';
-      console.error(error);
-    }
-  });
+  // On the create-account page both selectors resolve to the same element; only
+  // the sign-up handler should run there.
+  if (form && form !== signupForm) {
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const email = (data.get('email') || '').toString().trim();
+      const password = (data.get('password') || '').toString().trim();
+      if (!email || !password) return;
+      setStatus(statusEl, 'Signing in...');
+      setBusy(form, true);
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        setAuthUid(auth.currentUser?.uid || 'unknown');
+        window.location.href = redirectTo;
+      } catch (error) {
+        setStatus(statusEl, 'Login failed. Check your credentials and try again.', 'error');
+        setBusy(form, false);
+        console.error(error);
+      }
+    });
+  }
 
   if (signupForm) {
     signupForm.addEventListener('submit', async (event) => {
@@ -67,35 +87,38 @@ export function initLogin({ formSelector = '#login-form', signupSelector = '#sig
       const password = (data.get('password') || '').toString().trim();
       const confirm = (data.get('confirm') || '').toString().trim();
       if (confirm && password !== confirm) {
-        if (statusEl) statusEl.textContent = 'Passwords do not match.';
+        setStatus(statusEl, 'Passwords do not match.', 'error');
         return;
       }
       if (!email || !password) return;
-      if (statusEl) statusEl.textContent = 'Creating account...';
+      setStatus(statusEl, 'Creating account...');
+      setBusy(signupForm, true);
       const profilePayload = {
         name: (data.get('name') || '').toString().trim(),
         org: (data.get('org') || '').toString().trim(),
         role: (data.get('role') || '').toString().trim(),
+        accountType: (data.get('accountType') || '').toString().trim(),
         email,
         phone: (data.get('phone') || '').toString().trim(),
         bio: (data.get('bio') || '').toString().trim(),
         photo: '',
       };
-    try {
-      await createUserWithEmailAndPassword(auth, email, password);
-      const uid = auth.currentUser?.uid || 'unknown';
-      if (uid !== 'unknown') {
-        try {
-          localStorage.setItem(`myeventscape_profile_${uid}`, JSON.stringify(profilePayload));
-        } catch (storageError) {
-          console.warn('Failed to save profile', storageError);
+      try {
+        await createUserWithEmailAndPassword(auth, email, password);
+        const uid = auth.currentUser?.uid || 'unknown';
+        if (uid !== 'unknown') {
+          try {
+            localStorage.setItem(`myeventscape_profile_${uid}`, JSON.stringify(profilePayload));
+          } catch (storageError) {
+            console.warn('Failed to save profile', storageError);
+          }
         }
-      }
-      setAuthUid(uid);
-      window.location.href = redirectTo;
+        setAuthUid(uid);
+        window.location.href = redirectTo;
       } catch (error) {
         const code = error?.code || 'auth/error';
-        if (statusEl) statusEl.textContent = `Sign up failed (${code}).`;
+        setStatus(statusEl, `Sign up failed (${code}).`, 'error');
+        setBusy(signupForm, false);
         console.error(error);
       }
     });
@@ -103,28 +126,31 @@ export function initLogin({ formSelector = '#login-form', signupSelector = '#sig
 
   if (googleBtn) {
     googleBtn.addEventListener('click', async () => {
-      if (statusEl) statusEl.textContent = 'Signing in with Google...';
-    try {
-      const provider = new GoogleAuthProvider();
-      await signInWithPopup(auth, provider);
-      setAuthUid(auth.currentUser?.uid || 'unknown');
-      window.location.href = redirectTo;
+      setStatus(statusEl, 'Signing in with Google...');
+      googleBtn.disabled = true;
+      try {
+        const provider = new GoogleAuthProvider();
+        await signInWithPopup(auth, provider);
+        setAuthUid(auth.currentUser?.uid || 'unknown');
+        window.location.href = redirectTo;
       } catch (error) {
         const code = error?.code || 'auth/error';
         if (code === 'auth/popup-blocked' || code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
-          if (statusEl) statusEl.textContent = 'Popup blocked. Redirecting to Google sign-in...';
+          setStatus(statusEl, 'Popup blocked. Redirecting to Google sign-in...');
           try {
             const provider = new GoogleAuthProvider();
             await signInWithRedirect(auth, provider);
             return;
           } catch (redirectError) {
             const redirectCode = redirectError?.code || 'auth/error';
-            if (statusEl) statusEl.textContent = `Google sign-in failed (${redirectCode}).`;
+            setStatus(statusEl, `Google sign-in failed (${redirectCode}).`, 'error');
+            googleBtn.disabled = false;
             console.error(redirectError);
             return;
           }
         }
-        if (statusEl) statusEl.textContent = `Google sign-in failed (${code}).`;
+        setStatus(statusEl, `Google sign-in failed (${code}).`, 'error');
+        googleBtn.disabled = false;
         console.error(error);
       }
     });

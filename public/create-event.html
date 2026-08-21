@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>MyEventScape — Log in</title>
+    <meta name="description" content="Sign in to the MyEventScape command portal." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -12,66 +13,152 @@
     />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="/styles.css" />
-    <style>
-      @import url('styles.css');
-      @import url('/styles.css');
-    </style>
   </head>
-  <body class="login-v3">
-    <div class="login-frame">
-      <div class="login-panel">
-        <div class="login-panel__header">
-          <a class="login-brand" href="index.html">MyEventScape</a>
-          <span class="login-dot"></span>
-          <span class="login-meta">Command portal</span>
+  <body class="auth-v4">
+    <main class="auth">
+      <section class="auth__form">
+        <a class="auth__logo" href="index.html">
+          <svg class="auth__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <rect width="32" height="32" rx="9" fill="#14181f" />
+            <path
+              d="M16 7.4c-3.6 0-6.6 2.9-6.6 6.5 0 4.8 5.7 10.1 6.2 10.5a.6.6 0 0 0 .8 0c.5-.4 6.2-5.7 6.2-10.5 0-3.6-3-6.5-6.6-6.5Z"
+              fill="none"
+              stroke="#f6f2ed"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+            />
+            <circle cx="16" cy="13.8" r="2.7" fill="#ff5a3c" />
+          </svg>
+          <span>MyEventScape</span>
+        </a>
+
+        <div class="auth__body">
+          <header class="auth__head">
+            <h1>Sign in</h1>
+            <p>Welcome back to your command portal.</p>
+          </header>
+
+          <button type="button" class="auth__oauth" data-google-login>
+            <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+              <path
+                fill="#4285F4"
+                d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.8-2 5.1-4.4 6.7v5.5h7.1c4.2-3.8 6.6-9.5 6.6-16.2Z"
+              />
+              <path
+                fill="#34A853"
+                d="M24 46c6 0 11-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.6-3.9-12.3-9.1H4.3v5.7C7.8 41.1 15.3 46 24 46Z"
+              />
+              <path fill="#FBBC05" d="M11.7 28.2c-.4-1.3-.7-2.7-.7-4.2s.3-2.9.7-4.2v-5.7H4.3A22 22 0 0 0 2 24c0 3.6.9 6.9 2.3 9.9l7.4-5.7Z" />
+              <path
+                fill="#EA4335"
+                d="M24 10.8c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 30 2 24 2 15.3 2 7.8 6.9 4.3 14.1l7.4 5.7c1.7-5.2 6.6-9 12.3-9Z"
+              />
+            </svg>
+            Continue with Google
+          </button>
+
+          <div class="auth__or"><span>or</span></div>
+
+          <form class="auth__fields" id="login-form">
+            <div class="field">
+              <label class="field__label" for="signin-email">Work email <em>*</em></label>
+              <div class="field__box">
+                <svg class="field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="2.5" />
+                  <path d="m3.6 6.5 7.5 5.4a1.5 1.5 0 0 0 1.8 0l7.5-5.4" />
+                </svg>
+                <input
+                  id="signin-email"
+                  type="email"
+                  name="email"
+                  placeholder="you@agency.gov"
+                  autocomplete="email"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="signin-password">Password <em>*</em></label>
+              <div class="field__box">
+                <svg class="field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <rect x="4" y="10.5" width="16" height="10" rx="2.5" />
+                  <path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7" />
+                </svg>
+                <input
+                  id="signin-password"
+                  type="password"
+                  name="password"
+                  placeholder="Enter password"
+                  autocomplete="current-password"
+                  required
+                />
+                <button type="button" class="field__peek" data-toggle-password="signin-password" aria-label="Show password">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12Z" />
+                    <circle cx="12" cy="12" r="3.1" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="auth__row">
+              <label class="check">
+                <input type="checkbox" name="remember" checked />
+                <span>Remember for 30 days</span>
+              </label>
+              <a class="auth__link" href="contact.html">Forgot password</a>
+            </div>
+
+            <button type="submit" class="auth__submit">Sign in</button>
+            <p class="auth__status" data-auth-status role="status" aria-live="polite">
+              Use your agency credentials to continue.
+            </p>
+          </form>
+
+          <p class="auth__switch">
+            Don’t have an account?
+            <a href="create-account.html">Create account</a>
+          </p>
         </div>
-        <h1>Sign in</h1>
-        <p class="login-switch">
-          <span>Don’t have an account?</span>
-          <a class="login-link" href="create-account.html">Create account</a>
-        </p>
-        <form class="login-form is-active" id="login-form" data-auth-panel="signin">
-          <label>
-            Email
-            <input type="email" name="email" placeholder="you@agency.gov" required />
-          </label>
-          <label>
-            Password
-            <input type="password" name="password" placeholder="••••••••" required />
-          </label>
-          <div class="login-row">
-            <label class="login-check">
-              <input type="checkbox" name="remember" checked />
-              Remember for 30 days
-            </label>
-            <a class="login-link" href="#">Forgot password</a>
-          </div>
-          <button type="submit" class="login-btn login-btn--primary">Sign in</button>
-          <button type="button" class="login-btn login-btn--ghost" data-google-login>Sign in with Google</button>
-          <p class="send-status" data-auth-status>Use your agency credentials to continue.</p>
-        </form>
-      </div>
-      <div class="login-art">
-        <div class="login-orb"></div>
-        <div class="login-shadow"></div>
-        <div class="login-card">
-          <h3>Secure + fast</h3>
-          <p>Map Lab, vendor routing, and public safety workflows in one place.</p>
+      </section>
+
+      <aside class="auth__art">
+        <div class="auth__art-copy">
+          <span class="auth__eyebrow">Command intelligence</span>
+          <h2>Every permit, vendor, and route on one map.</h2>
+          <ul class="auth__points">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" /></svg>
+              Map Lab planning
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" /></svg>
+              Permit automation
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" /></svg>
+              Vendor + safety routing
+            </li>
+          </ul>
         </div>
-      </div>
-    </div>
+        <div class="auth__city" aria-hidden="true">
+          <img src="assets/auth-cityscape.svg" alt="" width="1792" height="2432" />
+        </div>
+      </aside>
+    </main>
 
     <script type="module">
-      const loadAuth = async () => {
+      const load = async (name) => {
         try {
-          return await import('/auth.js');
+          return await import(`/${name}`);
         } catch (error) {
-          return await import('./auth.js');
+          return await import(`./${name}`);
         }
       };
-      loadAuth().then((mod) => {
-        mod.initLogin?.();
-      });
+      // Wired separately so a blocked Firebase CDN can't disable the form controls.
+      load('auth-ui.js').then((mod) => mod.initAuthUI?.());
+      load('auth.js').then((mod) => mod.initLogin?.());
     </script>
   </body>
 </html>
