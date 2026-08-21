@@ -3,159 +3,479 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MyEventScape — Civic operations, unified</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
-      rel="stylesheet"
+    <title>MyEventScape</title>
+    <meta
+      name="description"
+      content="MyEventScape is the event operations platform that unites planners, vendors, and public safety. AI-checked permits, a live vendor map studio, and one inbox for every crew."
     />
-    <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet" href="/styles.css" />
-    <style>
-      @import url('styles.css');
-      @import url('/styles.css');
-    </style>
+    <meta name="theme-color" content="#101B33" />
+    <meta property="og:title" content="MyEventScape. Plan. Coordinate. Elevate." />
+    <meta
+      property="og:description"
+      content="One command surface for the people behind great events. AI-checked permits, live vendor maps, and real-time coordination."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/instrument-serif-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/fonts/fonts.css" />
+    <link rel="stylesheet" href="landing.css" />
   </head>
-  <body class="site-v2">
-    <div class="v2-bg-glow"></div>
-    <div class="v2-shell">
-      <header class="v2-header">
-        <a class="v2-logo" href="index.html">MyEventScape</a>
-        <nav class="v2-nav">
-          <a href="index.html">Home</a>
+  <body class="landing">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- ============ icon sprite ============ -->
+    <svg class="sprite" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="markGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#101B33" />
+          <stop offset=".55" stop-color="#2356A8" />
+          <stop offset="1" stop-color="#2D72E8" />
+        </linearGradient>
+        <linearGradient id="markGradLight" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#4C8BF0" />
+          <stop offset="1" stop-color="#8FB5F8" />
+        </linearGradient>
+        <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" /></symbol>
+        <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6" /></symbol>
+        <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5" /><path d="M3 10h18M8 3v4m8-4v4" /></symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-5.1-7-11a7 7 0 0 1 14 0c0 5.9-7 11-7 11Z" /><circle cx="12" cy="10" r="2.6" /></symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.4c0 4.4 3 7.6 7 9.6 4-2 7-5.2 7-9.6V6l-7-3Z" /><path d="m9 11.5 2.2 2.2L15.5 9.4" /></symbol>
+        <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M4 10v4a1 1 0 0 0 1 1h2l4.6 3.7A1 1 0 0 0 13 17.9V6.1a1 1 0 0 0-1.4-.8L7 9H5a1 1 0 0 0-1 1Z" /><path d="M16.5 9.5a4 4 0 0 1 0 5M19 7.5a7.5 7.5 0 0 1 0 9" /></symbol>
+        <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.9 7L4 20l1-4.1A8 8 0 1 1 20 12Z" /><path d="M8.5 11h7m-7 3.4h4.4" /></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" /></symbol>
+        <symbol id="i-file-check" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z" /><path d="M14 3v5h5" /><path d="m9 14.5 2 2 4-4.5" /></symbol>
+        <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z" /><path d="m3.5 12.5 8.5 4.7 8.5-4.7" /><path d="m3.5 16.5 8.5 4.7 8.5-4.7" /></symbol>
+        <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2" /><path d="M3.5 20c.6-3.4 2.8-5 5.5-5s4.9 1.6 5.5 5" /><path d="M15.4 5.3a3.2 3.2 0 0 1 0 5.4" /><path d="M17.5 15.4c1.9.6 3 2.1 3.4 4.6" /></symbol>
+        <symbol id="i-radio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2" /><path d="M8.5 15.5a5 5 0 0 1 0-7m7 0a5 5 0 0 1 0 7" /><path d="M5.6 18.4a9 9 0 0 1 0-12.8m12.8 0a9 9 0 0 1 0 12.8" /></symbol>
+        <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H13L13 2Z" /></symbol>
+        <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5" /><rect x="13" y="4" width="7" height="7" rx="1.5" /><rect x="4" y="13" width="7" height="7" rx="1.5" /><rect x="13" y="13" width="7" height="7" rx="1.5" /></symbol>
+        <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z" /><path d="M9 4v14m6-12v14" /></symbol>
+        <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3.9a7 7 0 0 0-2-1.2L14.2 3h-4l-.4 2.6a7 7 0 0 0-2 1.2l-2.3-.9-2 3.4 2 1.5a7 7 0 0 0 0 2.4l-2 1.5 2 3.4 2.3-.9a7 7 0 0 0 2 1.2l.4 2.6h4l.4-2.6a7 7 0 0 0 2-1.2l2.3.9 2-3.4-2-1.5c.06-.4.1-.8.1-1.2Z" /></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+        <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></symbol>
+      </defs>
+    </svg>
+
+    <!-- ============ nav ============ -->
+    <header class="nav" id="nav">
+      <div class="nav__inner">
+        <a class="brand" href="index.html" aria-label="MyEventScape home">
+          <svg class="brand__mark" viewBox="0 0 76 96" aria-hidden="true">
+            <path class="mark-body" d="M4 13A9 9 0 0 1 13 4h12l13 30L51 4h12a9 9 0 0 1 9 9v33c0 20-16 34-34 47C20 80 4 66 4 46Z" />
+            <circle cx="38" cy="50" r="14" fill="#fff" />
+            <circle class="mark-dot" cx="38" cy="50" r="6.5" />
+          </svg>
+          <span class="brand__word">My<em>Event</em>Scape</span>
+        </a>
+
+        <nav class="nav__links" id="navLinks" aria-label="Primary">
           <a href="#platform">Platform</a>
+          <a href="#workflow">How it works</a>
           <a href="pricing.html">Pricing</a>
           <a href="contact.html">Contact</a>
         </nav>
-        <div class="v2-actions">
-          <a class="v2-pill" href="create-event.html">Log in</a>
-          <a class="v2-btn v2-btn--primary" href="contact.html">Get a demo</a>
+
+        <div class="nav__actions">
+          <a class="btn btn--ghost" href="create-event.html">Log in</a>
+          <a class="btn btn--primary" href="contact.html">
+            <span>Get a demo</span>
+            <span class="btn__circle"><svg><use href="#i-arrow-right" /></svg></span>
+          </a>
         </div>
-      </header>
 
-      <main>
-        <section class="v2-hero">
-          <div>
-            <span class="v2-hero__tag">Command intelligence</span>
-            <h1>Run every event from a single operations surface.</h1>
-            <p>
-              MyEventScape coordinates planners, vendors, and public safety teams with live map intelligence, instant permit
-              workflow, and AI guidance. Everything routes through one secure portal.
-            </p>
-            <div class="v2-hero__actions">
-              <a class="v2-btn v2-btn--primary" href="create-event.html">See it in action</a>
-              <a class="v2-btn v2-btn--ghost" href="pricing.html">View platform</a>
-            </div>
-          </div>
-          <div class="v2-device">
-            <div class="v2-device__screen">
-              <div class="v2-bubble">Permit draft flagged: add EMS staging plan.</div>
-              <div class="v2-bubble v2-bubble--accent">Briefing sent to Fire + EMS.</div>
-              <div class="v2-bubble">Vendor uploads ready for routing.</div>
-            </div>
-          </div>
-        </section>
+        <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
 
-        <section class="v2-section" id="platform">
-          <div class="v2-trust">
-            <span>Trusted by civic operations teams</span>
-            <span>CityWorks</span>
-            <span>Arcway</span>
-            <span>SignalOps</span>
-            <span>Northline</span>
-          </div>
-        </section>
-
-        <section class="v2-section" id="platform">
-          <div class="v2-grid">
-            <article class="v2-card">
-              <h3>Map Lab planning</h3>
-              <p>Draw routes, drop vendor pins, and publish dispatch-ready plans in minutes.</p>
-              <a class="v2-btn v2-btn--ghost" href="create-event.html">Log in to access</a>
-            </article>
-            <article class="v2-card v2-card--accent">
-              <h3>Permit automation</h3>
-              <p>Template intake, compliance checks, and multi-agency sign-off flow in one place.</p>
-              <a class="v2-btn v2-btn--ghost" href="create-event.html">Log in to access</a>
-            </article>
-            <article class="v2-card">
-              <h3>Vendor intelligence</h3>
-              <p>Collect uploads once and sync them everywhere: dashboards, maps, and public-facing directories.</p>
-              <a class="v2-btn v2-btn--ghost" href="create-event.html">Log in to access</a>
-            </article>
-          </div>
-        </section>
-
-        <section class="v2-section">
-          <div class="v2-kpis">
-            <div class="v2-kpi">
-              <strong>92%</strong>
-              <span>planners prefer MyEventScape</span>
-            </div>
-            <div class="v2-kpi">
-              <strong>+38%</strong>
-              <span>faster permit review time</span>
-            </div>
-            <div class="v2-kpi">
-              <strong>500k</strong>
-              <span>pins routed across cities</span>
-            </div>
-            <div class="v2-kpi">
-              <strong>24/7</strong>
-              <span>critical operations visibility</span>
-            </div>
-          </div>
-        </section>
-
-        <section class="v2-section">
-          <div class="v2-grid">
-            <article class="v2-card">
-              <h3>Built for daily ops</h3>
-              <p>Plan routes, assign vendors, and publish safety updates without leaving the command surface.</p>
-              <a class="v2-btn v2-btn--ghost" href="create-event.html">Log in to access</a>
-            </article>
-            <article class="v2-card">
-              <h3>Unified team workflows</h3>
-              <p>Keep planners, vendors, and public safety teams aligned with shared data and dispatch.</p>
-              <a class="v2-btn v2-btn--ghost" href="create-event.html">Log in to access</a>
-            </article>
-            <article class="v2-card">
-              <h3>Ready for scale</h3>
-              <p>From a single festival to city-wide operations, expand as your footprint grows.</p>
-              <a class="v2-btn v2-btn--ghost" href="pricing.html">Compare plans</a>
-            </article>
-          </div>
-        </section>
-
-        <section class="v2-section">
-          <div class="v2-cta">
-            <h2>Bring every stakeholder into one command portal.</h2>
-            <p>From permit intake to map dispatch, MyEventScape keeps your teams aligned.</p>
-            <div class="v2-hero__actions">
-              <a class="v2-btn v2-btn--primary" href="contact.html">Schedule a demo</a>
-              <a class="v2-btn v2-btn--ghost" href="pricing.html">See pricing</a>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <footer class="v2-footer">
-        <div>
-          <strong>MyEventScape</strong>
-          <p>Command intelligence for public events, vendors, and safety operations.</p>
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <nav aria-label="Mobile">
+        <a href="#platform">Platform</a>
+        <a href="#workflow">How it works</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="contact.html">Contact</a>
+        <div class="mobile-menu__actions">
+          <a class="btn btn--ghost" href="create-event.html">Log in</a>
+          <a class="btn btn--primary" href="contact.html"><span>Get a demo</span></a>
         </div>
-        <div>
-          <a href="pricing.html">Pricing</a>
-          <br />
-          <a href="contact.html">Contact</a>
-          <br />
-          <a href="create-event.html">Log in</a>
-        </div>
-        <div>
-          <a href="create-event.html">Log in</a>
-        </div>
-      </footer>
+      </nav>
     </div>
+
+    <main id="main">
+      <!-- ============ hero ============ -->
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero__content">
+          <h1 class="hero__title" id="heroTitle">
+            <span class="hero__line" data-hero="1">One platform. Every crew.</span>
+            <span class="hero__line" data-hero="2">Events that run <em>flawlessly.</em></span>
+          </h1>
+          <p class="hero__sub" data-hero="3">
+            MyEventScape puts planners, vendors, and public safety on the same page.
+            Permits, live maps, and comms in one place.
+          </p>
+          <div class="hero__actions" data-hero="4">
+            <a class="btn btn--primary btn--lg" href="contact.html">
+              <span>Get a demo</span>
+              <span class="btn__circle"><svg><use href="#i-arrow-right" /></svg></span>
+            </a>
+            <a class="btn btn--soft" href="#platform">Explore the platform</a>
+          </div>
+        </div>
+
+        <!-- command deck -->
+        <div class="deck-zone">
+          <img class="hero__etch hero__etch--left" src="assets/img/etch-left.svg" alt="" decoding="async" aria-hidden="true" />
+          <img class="hero__etch hero__etch--right" src="assets/img/etch-right.svg" alt="" decoding="async" aria-hidden="true" />
+          <figure class="deck" id="deck" aria-label="MyEventScape command center preview">
+            <div class="deck__chrome" aria-hidden="true">
+              <span class="deck__dot"></span><span class="deck__dot"></span><span class="deck__dot"></span>
+              <span class="deck__url">app.myeventscape.com/events/riverfront-music-festival</span>
+            </div>
+            <div class="deck__app" aria-hidden="true">
+              <aside class="deck__rail">
+                <svg class="deck__rail-logo" viewBox="0 0 76 96"><path d="M4 13A9 9 0 0 1 13 4h12l13 30L51 4h12a9 9 0 0 1 9 9v33c0 20-16 34-34 47C20 80 4 66 4 46Z" fill="#2D72E8"/><circle cx="38" cy="50" r="14" fill="#101B33"/><circle cx="38" cy="50" r="6.5" fill="#2D72E8"/></svg>
+                <span class="deck__rail-icon is-active"><svg><use href="#i-map" /></svg></span>
+                <span class="deck__rail-icon"><svg><use href="#i-grid" /></svg></span>
+                <span class="deck__rail-icon"><svg><use href="#i-file-check" /></svg></span>
+                <span class="deck__rail-icon"><svg><use href="#i-users" /></svg></span>
+                <span class="deck__rail-icon"><svg><use href="#i-chat" /></svg></span>
+                <span class="deck__rail-icon deck__rail-icon--bottom"><svg><use href="#i-settings" /></svg></span>
+              </aside>
+              <div class="deck__body">
+                <div class="deck__topbar">
+                  <div class="deck__event">
+                    <strong>Riverfront Music Festival</strong>
+                    <span class="tag tag--date"><svg><use href="#i-calendar" /></svg>Jun 13–14</span>
+                    <span class="tag tag--amber">Permit · In review</span>
+                  </div>
+                  <div class="deck__people">
+                    <span class="face face--a">EP</span>
+                    <span class="face face--b">RD</span>
+                    <span class="face face--c">FM</span>
+                    <span class="deck__share">Share</span>
+                  </div>
+                </div>
+                <div class="deck__stage">
+                  <div class="deck__map">
+                    <img src="assets/img/map-canvas.webp" alt="" loading="eager" decoding="async" />
+                    <svg class="deck__overlay" viewBox="0 0 640 360" preserveAspectRatio="none">
+                      <polygon class="deck__footprint" points="150,84 452,70 512,208 400,300 172,286 116,176" />
+                    </svg>
+                    <span class="pin pin--stage" style="--x: 46%; --y: 34%"><svg><use href="#i-zap" /></svg><i>Main Stage</i></span>
+                    <span class="pin pin--vendor" style="--x: 30%; --y: 62%"><svg><use href="#i-pin" /></svg><i>Vendor Row</i></span>
+                    <span class="pin pin--ems" style="--x: 66%; --y: 56%"><svg><use href="#i-shield" /></svg><i>EMS Staging</i></span>
+                    <span class="deck__layers"><svg><use href="#i-layers" /></svg>Vendors · Power · EMS</span>
+                    <span class="deck__zoom"><svg><use href="#i-plus" /></svg><svg><use href="#i-minus" /></svg></span>
+                  </div>
+                  <aside class="deck__side">
+                    <div class="deck__panel">
+                      <header>
+                        <span>Permit package</span>
+                        <strong>82% ready</strong>
+                      </header>
+                      <div class="meter"><i style="--w: 82%"></i></div>
+                      <ul class="deck__checks">
+                        <li class="is-done"><svg><use href="#i-check" /></svg>Site plan &amp; footprint</li>
+                        <li class="is-done"><svg><use href="#i-check" /></svg>Certificate of insurance</li>
+                        <li class="is-flag"><svg><use href="#i-clock" /></svg>EMS staging <em>AI: add west gate</em></li>
+                      </ul>
+                    </div>
+                    <div class="deck__panel deck__panel--feed">
+                      <header><span>Live activity</span><i class="pulse-dot"></i></header>
+                      <ul class="deck__feed">
+                        <li><span class="face face--c">FM</span>Fire Marshal approved staging<em>2m</em></li>
+                        <li><span class="face face--b">LT</span>Luna Tacos uploaded COI<em>8m</em></li>
+                        <li><span class="face face--a">SC</span>Booth B-12 → Solstice Crafts<em>14m</em></li>
+                      </ul>
+                    </div>
+                  </aside>
+                </div>
+              </div>
+            </div>
+          </figure>
+
+        </div>
+
+        <!-- stat strip -->
+        <div class="stats" role="list">
+          <div class="stats__item" role="listitem">
+            <strong><span data-count="38" data-suffix="%">0%</span></strong>
+            <span>faster permit approvals</span>
+          </div>
+          <div class="stats__item" role="listitem">
+            <strong><span data-count="500" data-suffix="k+">0k+</span></strong>
+            <span>map pins routed</span>
+          </div>
+          <div class="stats__item" role="listitem">
+            <strong><span data-count="92" data-suffix="%">0%</span></strong>
+            <span>planner satisfaction</span>
+          </div>
+          <div class="stats__item" role="listitem">
+            <strong><span>24/7</span></strong>
+            <span>live event visibility</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ trust row ============ -->
+      <section class="trust" aria-label="Trusted by">
+        <p class="trust__label">Trusted by the teams behind</p>
+        <div class="trust__row">
+          <span class="mark mark--tight">QuikQuote<b>AI</b></span>
+          <i class="mark-sep"></i>
+          <span class="mark mark--serifish">RoseCalls</span>
+          <i class="mark-sep"></i>
+          <span class="mark mark--wide">VEYRA&nbsp;SECURITY</span>
+          <i class="mark-sep"></i>
+          <span class="mark mark--script">Totes&nbsp;of&nbsp;Love</span>
+          <i class="mark-sep"></i>
+          <span class="mark mark--round">Bill&nbsp;Buddy</span>
+        </div>
+      </section>
+
+      <!-- ============ platform ============ -->
+      <section class="platform" id="platform" aria-labelledby="platformTitle">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow">The platform</p>
+          <h2 id="platformTitle">Every moving part.<br /><span>One command surface.</span></h2>
+          <p class="section-sub">
+            Stop juggling PDFs, portals, and reply-all threads. MyEventScape puts the
+            whole event in one place: permits, maps, and vendors.
+          </p>
+        </header>
+
+        <div class="cards">
+          <article class="card" data-reveal>
+            <div class="card__media">
+              <img src="assets/img/team-collab.webp" alt="An events team working over a printed street map" loading="lazy" decoding="async" />
+              <span class="card__badge"><svg><use href="#i-file-check" /></svg>Permit Center</span>
+            </div>
+            <div class="card__body">
+              <h3>Permits that pass the first time</h3>
+              <p>
+                The AI co-pilot checks every package against your city's rules and flags
+                what's missing before the city ever sees it.
+              </p>
+              <div class="card__stat">
+                <strong>38%</strong>
+                <span>faster approvals, start&nbsp;to&nbsp;sign-off</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-reveal id="map-studio">
+            <div class="card__media">
+              <img src="assets/img/map-canvas.webp" alt="Aerial map view of a city park event footprint" loading="lazy" decoding="async" />
+              <span class="card__badge"><svg><use href="#i-map" /></svg>Map Studio</span>
+            </div>
+            <div class="card__body">
+              <h3>Draw it. Pin it. Publish it.</h3>
+              <p>
+                Footprints, booths, power drops, and EMS staging on one live map. The
+                same picture for every crew, from load-in to lights-out.
+              </p>
+              <div class="card__stat">
+                <strong>500k+</strong>
+                <span>pins routed across&nbsp;cities</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-reveal>
+            <div class="card__media">
+              <img src="assets/img/tents-top.webp" alt="Overhead view of vendor tents lining a street fair" loading="lazy" decoding="async" />
+              <span class="card__badge"><svg><use href="#i-users" /></svg>Vendor Portal</span>
+            </div>
+            <div class="card__body">
+              <h3>Every vendor, booth-ready</h3>
+              <p>
+                COIs, load-in windows, and booth assignments, collected once from each
+                vendor and synced to maps, dashboards, and directories.
+              </p>
+              <div class="card__stat">
+                <strong>0</strong>
+                <span>documents lost in&nbsp;email&nbsp;threads</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ workflow (pinned dark band) ============ -->
+      <section class="flow" id="workflow" aria-labelledby="flowTitle">
+        <div class="flow__pin" id="flowPin">
+          <div class="flow__bg" aria-hidden="true">
+            <img id="flowBg" src="assets/img/aerial-dusk.webp" alt="" loading="lazy" decoding="async" />
+            <div class="flow__scrim"></div>
+          </div>
+          <div class="flow__inner">
+            <header class="flow__head">
+              <p class="eyebrow eyebrow--light">How it comes together</p>
+              <h2 id="flowTitle">From first sketch to showtime.</h2>
+            </header>
+            <div class="flow__grid">
+              <ol class="flow__steps">
+                <li class="flow-step" data-step="0">
+                  <span class="flow-step__num">01</span>
+                  <div>
+                    <h3>Plan</h3>
+                    <p>
+                      Sketch the footprint in Map Studio while the AI co-pilot drafts a
+                      permit package that meets your city's rules.
+                    </p>
+                  </div>
+                </li>
+                <li class="flow-step" data-step="1">
+                  <span class="flow-step__num">02</span>
+                  <div>
+                    <h3>Coordinate</h3>
+                    <p>
+                      Vendors, fire, EMS, and the city work from one live map and one
+                      inbox. No more reply-all archaeology.
+                    </p>
+                  </div>
+                </li>
+                <li class="flow-step" data-step="2">
+                  <span class="flow-step__num">03</span>
+                  <div>
+                    <h3>Elevate</h3>
+                    <p>
+                      Doors open on time. Live pins, instant updates, and a command view
+                      that keeps every crew in sync.
+                    </p>
+                  </div>
+                </li>
+                <span class="flow__rail" aria-hidden="true"><i id="flowRailFill"></i></span>
+              </ol>
+
+              <div class="flow__visual" aria-hidden="true">
+                <div class="flow-card" data-visual="0">
+                  <header><svg><use href="#i-map" /></svg>Map Studio &middot; draft</header>
+                  <div class="flow-card__map">
+                    <svg viewBox="0 0 300 170" preserveAspectRatio="none">
+                      <polygon class="flow-card__poly" points="60,38 236,30 262,96 196,146 74,138 40,84" />
+                    </svg>
+                    <span class="flow-card__ai"><svg><use href="#i-zap" /></svg>AI: add a barricade plan for Elm St.</span>
+                  </div>
+                </div>
+                <div class="flow-card" data-visual="1">
+                  <header><svg><use href="#i-chat" /></svg>One inbox &middot; every crew</header>
+                  <ul class="flow-card__inbox">
+                    <li><span class="face face--c">FM</span><div><strong>Fire Marshal</strong><span>Staging plan approved ✓</span></div></li>
+                    <li><span class="face face--b">LT</span><div><strong>Luna Tacos</strong><span>COI uploaded &middot; booth B-4</span></div></li>
+                    <li><span class="face face--a">CP</span><div><strong>City Permits</strong><span>Parade route signed off</span></div></li>
+                  </ul>
+                </div>
+                <div class="flow-card" data-visual="2">
+                  <header><span class="live-dot"></span>Show day &middot; live</header>
+                  <ul class="flow-card__live">
+                    <li><svg><use href="#i-check" /></svg>Gates open &middot; 12,400 in</li>
+                    <li><svg><use href="#i-check" /></svg>All vendor booths staffed</li>
+                    <li><svg><use href="#i-radio" /></svg>EMS standing by · Grid C2</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ quote ============ -->
+      <section class="quote" id="proof" aria-labelledby="quoteText">
+        <div class="quote__grid">
+          <figure class="quote__media" data-reveal>
+            <img src="assets/img/crowd-energy.webp" alt="A festival crowd under electric blue stage lights" loading="lazy" decoding="async" />
+            <figcaption class="quote__chip">
+              <svg><use href="#i-calendar" /></svg>
+              <span><strong>18 events</strong> this season</span>
+            </figcaption>
+          </figure>
+          <blockquote class="quote__body" data-reveal>
+            <svg class="quote__glyph" viewBox="0 0 48 36" aria-hidden="true">
+              <path d="M0 36V20.4C0 8.4 6.8 1.2 19.2 0l2 6.4c-6.8 1.6-10 5.2-10.4 10h9.6V36H0Zm27.2 0V20.4C27.2 8.4 34 1.2 46.4 0l1.6 6.4c-6.8 1.6-10 5.2-10.4 10H48V36H27.2Z" />
+            </svg>
+            <p id="quoteText">
+              We ran our biggest season ever without a single permit bounce.
+              MyEventScape turned a paper chase into a checklist.
+            </p>
+            <footer>
+              <strong>Director of Special Events</strong>
+              <span>City of 400,000 · Parks &amp; Recreation</span>
+            </footer>
+          </blockquote>
+        </div>
+      </section>
+
+      <!-- ============ cta ============ -->
+      <section class="cta" aria-labelledby="ctaTitle">
+        <div class="cta__panel" data-reveal>
+          <div class="cta__glow" aria-hidden="true"></div>
+          <p class="eyebrow eyebrow--light">Get started</p>
+          <h2 id="ctaTitle">Ready to elevate your next event?</h2>
+          <p>
+            From a block party to a city-wide festival, see how MyEventScape keeps
+            every crew on the same page.
+          </p>
+          <div class="cta__actions">
+            <a class="btn btn--white" href="contact.html">
+              <span>Get a demo</span>
+              <span class="btn__circle btn__circle--navy"><svg><use href="#i-arrow-right" /></svg></span>
+            </a>
+            <a class="btn btn--outline" href="pricing.html">See pricing</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ footer ============ -->
+    <footer class="footer">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <a class="brand brand--light" href="index.html" aria-label="MyEventScape home">
+            <svg class="brand__mark" viewBox="0 0 76 96" aria-hidden="true">
+              <path class="mark-body mark-body--light" d="M4 13A9 9 0 0 1 13 4h12l13 30L51 4h12a9 9 0 0 1 9 9v33c0 20-16 34-34 47C20 80 4 66 4 46Z" />
+              <circle cx="38" cy="50" r="14" fill="#0C1424" />
+              <circle cx="38" cy="50" r="6.5" fill="#4C8BF0" />
+            </svg>
+            <span class="brand__word">My<em>Event</em>Scape</span>
+          </a>
+          <p>One command surface for the people behind great events.</p>
+          <p class="footer__tagline">Plan&nbsp;·&nbsp;Coordinate&nbsp;·&nbsp;Elevate</p>
+        </div>
+        <nav class="footer__col" aria-label="Product">
+          <h4>Product</h4>
+          <a href="#platform">Platform</a>
+          <a href="#workflow">How it works</a>
+          <a href="pricing.html">Pricing</a>
+        </nav>
+        <nav class="footer__col" aria-label="Company">
+          <h4>Company</h4>
+          <a href="contact.html">Contact</a>
+          <a href="vendor-directory.html">Vendor directory</a>
+          <a href="safety.html">Public safety</a>
+        </nav>
+        <nav class="footer__col" aria-label="Account">
+          <h4>Account</h4>
+          <a href="create-event.html">Log in</a>
+          <a href="create-account.html">Create account</a>
+        </nav>
+      </div>
+      <div class="footer__base">
+        <span>© 2026 MyEventScape. All rights reserved.</span>
+        <button class="footer__top" id="toTop" aria-label="Back to top">
+          <svg><use href="#i-arrow-up" /></svg>
+        </button>
+      </div>
+    </footer>
+
+    <script src="vendor/gsap.min.js" defer></script>
+    <script src="vendor/ScrollTrigger.min.js" defer></script>
+    <script src="vendor/lenis.min.js" defer></script>
+    <script src="landing.js" defer></script>
   </body>
 </html>
