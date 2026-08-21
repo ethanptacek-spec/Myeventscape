@@ -67,6 +67,20 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+/* Lenis drives scrolling when it is active; native smooth scroll fights it */
+html.lenis {
+  scroll-behavior: auto;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
 body.landing {
   font-family: var(--font-body);
   font-size: 16px;
@@ -332,6 +346,10 @@ svg:has(> use) {
   fill: url(#markGrad);
 }
 
+.mark-dot {
+  fill: var(--blue);
+}
+
 .mark-body--light {
   fill: url(#markGradLight);
 }
@@ -478,20 +496,6 @@ svg:has(> use) {
   text-align: center;
 }
 
-.hero__pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--slate);
-  background: rgba(255, 255, 255, 0.85);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 8px 16px;
-  box-shadow: var(--shadow-sm);
-}
-
 .pulse-dot {
   position: relative;
   width: 7px;
@@ -522,7 +526,6 @@ svg:has(> use) {
 }
 
 .hero__title {
-  margin-top: 30px;
   font-family: var(--font-serif);
   font-weight: 400;
   font-size: clamp(1.95rem, 7.3vw, 5.9rem);
@@ -1044,7 +1047,7 @@ svg:has(> use) {
 }
 
 /* ============================================================
-   trust marquee
+   trust row
    ============================================================ */
 .trust {
   padding: clamp(64px, 8vw, 96px) 0 0;
@@ -1060,33 +1063,15 @@ svg:has(> use) {
   margin-bottom: 30px;
 }
 
-.marquee {
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
-}
-
-.marquee__track {
+.trust__row {
   display: flex;
   align-items: center;
-  gap: 56px;
-  width: max-content;
-  padding-right: 56px;
-  will-change: transform;
-}
-
-.marquee.is-ready .marquee__track {
-  animation: marquee-scroll 34s linear infinite;
-}
-
-.marquee:hover .marquee__track {
-  animation-play-state: paused;
-}
-
-@keyframes marquee-scroll {
-  to {
-    transform: translateX(-50%);
-  }
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: clamp(22px, 3.6vw, 52px);
+  max-width: var(--content);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
 }
 
 .mark {
@@ -1096,31 +1081,52 @@ svg:has(> use) {
   letter-spacing: 0.02em;
   color: #8a94a6;
   white-space: nowrap;
+  transition: color 0.25s var(--ease);
+}
+
+.mark:hover {
+  color: #5c6779;
 }
 
 .mark--tight {
-  text-transform: lowercase;
   font-weight: 800;
   letter-spacing: -0.035em;
+  font-size: 1.24rem;
+}
+
+.mark--tight b {
+  font-weight: 800;
+  color: #a2abbb;
+}
+
+.mark--wide {
+  font-weight: 600;
+  font-size: 0.94rem;
+  letter-spacing: 0.22em;
+}
+
+.mark--round {
+  font-weight: 800;
   font-size: 1.2rem;
+  letter-spacing: -0.01em;
 }
 
-.mark--mono {
-  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace;
-  font-weight: 600;
-  font-size: 0.98rem;
-  letter-spacing: 0.04em;
-}
-
-.mark--serifish {
-  font-family: Georgia, "Times New Roman", serif;
+.mark--script {
+  font-family: var(--font-serif);
   font-style: italic;
-  font-weight: 600;
-  font-size: 1.18rem;
+  font-weight: 400;
+  font-size: 1.5rem;
   letter-spacing: 0;
 }
 
-.mark-dot {
+.mark--serifish {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.42rem;
+  letter-spacing: 0.01em;
+}
+
+.mark-sep {
   width: 4px;
   height: 4px;
   border-radius: 50%;
@@ -2019,10 +2025,6 @@ svg:has(> use) {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-
-  .marquee.is-ready .marquee__track {
-    animation: none;
   }
 
   .flow-step {

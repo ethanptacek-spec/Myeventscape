@@ -6,22 +6,6 @@
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var hasGsap = typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined";
 
-  /* ---------- marquee: duplicate track for a seamless loop ---------- */
-  var marquee = document.querySelector("[data-marquee]");
-  if (marquee) {
-    var track = marquee.querySelector(".marquee__track");
-    if (track) {
-      var clone = track.cloneNode(true);
-      clone.setAttribute("aria-hidden", "true");
-      clone.querySelectorAll("a, [id]").forEach(function (n) {
-        n.removeAttribute("id");
-      });
-      // merge clone children into the single animated track
-      while (clone.firstChild) track.appendChild(clone.firstChild);
-      if (!reduceMotion) marquee.classList.add("is-ready");
-    }
-  }
-
   /* ---------- mobile menu ---------- */
   var navToggle = document.getElementById("navToggle");
   var mobileMenu = document.getElementById("mobileMenu");
@@ -114,7 +98,12 @@
   /* ---------- Lenis smooth scroll ---------- */
   var lenis = null;
   if (typeof window.Lenis !== "undefined") {
-    lenis = new window.Lenis({ duration: 1.12, smoothWheel: true });
+    lenis = new window.Lenis({
+      lerp: 0.14, // higher = snappier; settles in ~3 frames rather than drifting
+      wheelMultiplier: 1.15,
+      smoothWheel: true,
+      syncTouch: false, // native momentum on touch feels better than emulated
+    });
     window.__lenis = lenis;
     lenis.on("scroll", function (e) {
       onScrollPos(e.scroll || 0);
@@ -128,7 +117,7 @@
 
   function scrollToTarget(target, offset) {
     if (lenis) {
-      lenis.scrollTo(target, { offset: offset || 0, duration: 1.1 });
+      lenis.scrollTo(target, { offset: offset || 0, duration: 0.75 });
     } else if (typeof target === "number") {
       window.scrollTo({ top: target, behavior: "smooth" });
     } else {
@@ -182,8 +171,8 @@
         scrollTrigger: {
           trigger: ".deck-zone",
           start: "top 88%",
-          end: "top 30%",
-          scrub: 0.6,
+          end: "top 40%",
+          scrub: 0.3,
         },
       }
     );
@@ -224,9 +213,9 @@
       scrollTrigger: {
         trigger: "#flowPin",
         start: "top top",
-        end: "+=230%",
+        end: "+=150%",
         pin: true,
-        scrub: 0.7,
+        scrub: 0.35,
         anticipatePin: 1,
         onUpdate: function (self) {
           activate(Math.min(2, Math.floor(self.progress * 3)));
@@ -278,10 +267,10 @@
   var reveals = gsap.utils.toArray("[data-reveal]");
   gsap.set(reveals, { opacity: 0, y: 30 });
   ScrollTrigger.batch(reveals, {
-    start: "top 88%",
+    start: "top 90%",
     once: true,
     onEnter: function (batch) {
-      gsap.to(batch, { opacity: 1, y: 0, duration: 0.75, ease: EASE, stagger: 0.1 });
+      gsap.to(batch, { opacity: 1, y: 0, duration: 0.55, ease: EASE, stagger: 0.07 });
     },
   });
 
