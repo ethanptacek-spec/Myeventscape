@@ -40,6 +40,7 @@
     }
     document.documentElement.style.overflow = open ? "hidden" : "";
     if (window.__lenis) open ? window.__lenis.stop() : window.__lenis.start();
+    if (typeof onScrollPos === "function") onScrollPos(window.scrollY || 0);
   }
 
   if (navToggle) {
@@ -58,7 +59,7 @@
   /* ---------- sticky nav ---------- */
   var nav = document.getElementById("nav");
   function onScrollPos(y) {
-    if (nav) nav.classList.toggle("is-stuck", y > 24);
+    if (nav) nav.classList.toggle("is-stuck", y > 24 || menuOpen);
   }
   window.addEventListener(
     "scroll",
@@ -157,20 +158,16 @@
   /* ---------- hero intro ---------- */
   var deck = document.getElementById("deck");
   var heroBits = gsap.utils.toArray("[data-hero]");
-  var chips = gsap.utils.toArray(".chip");
-  var floats = gsap.utils.toArray(".float");
+  var etchings = gsap.utils.toArray(".hero__etch");
 
-  gsap.set(heroBits, { opacity: 0, y: 34 });
-  gsap.set(chips, { opacity: 0, scale: 0.6 });
-  gsap.set(floats, { opacity: 0, scale: 0.85, y: 18 });
+  gsap.set(heroBits, { opacity: 0, y: 30 });
+  gsap.set(etchings, { opacity: 0, y: 36 });
   if (deck) gsap.set(deck, { opacity: 0, y: 90, rotationX: 16 });
 
   var intro = gsap.timeline({ defaults: { ease: EASE } });
-  intro
-    .to(heroBits, { opacity: 1, y: 0, duration: 0.85, stagger: 0.09 }, 0.15)
-    .to(chips, { opacity: 1, scale: 1, duration: 0.6, stagger: 0.055, ease: "back.out(1.7)" }, 0.55);
-  if (deck) intro.to(deck, { opacity: 1, y: 0, duration: 1.1 }, 0.5);
-  intro.to(floats, { opacity: 1, scale: 1, y: 0, duration: 0.7, stagger: 0.12 }, 1.0);
+  intro.to(heroBits, { opacity: 1, y: 0, duration: 0.9, stagger: 0.11 }, 0.15);
+  intro.to(etchings, { opacity: 1, y: 0, duration: 1.3, stagger: 0.15 }, 0.75);
+  if (deck) intro.to(deck, { opacity: 1, y: 0, duration: 1.1 }, 0.6);
 
   /* ---------- hero scroll choreography ---------- */
   if (deck) {
@@ -192,27 +189,13 @@
     );
   }
 
-  floats.forEach(function (el) {
-    var factor = parseFloat(el.getAttribute("data-parallax")) || 0.1;
+  etchings.forEach(function (el, i) {
     gsap.to(el, {
-      y: factor * 240,
+      y: i === 0 ? -26 : -38,
       ease: "none",
       scrollTrigger: {
         trigger: ".deck-zone",
         start: "top bottom",
-        end: "bottom top",
-        scrub: true,
-      },
-    });
-  });
-
-  chips.forEach(function (el, i) {
-    gsap.to(el, {
-      y: -(36 + (i % 3) * 22),
-      ease: "none",
-      scrollTrigger: {
-        trigger: ".hero",
-        start: "top top",
         end: "bottom top",
         scrub: true,
       },

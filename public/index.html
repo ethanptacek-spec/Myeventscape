@@ -18,6 +18,8 @@
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="assets/fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/instrument-serif-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/fonts/fonts.css" />
     <link rel="stylesheet" href="landing.css" />
   </head>
@@ -27,6 +29,15 @@
     <!-- ============ icon sprite ============ -->
     <svg class="sprite" aria-hidden="true" focusable="false">
       <defs>
+        <linearGradient id="markGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#101B33" />
+          <stop offset=".55" stop-color="#2356A8" />
+          <stop offset="1" stop-color="#2D72E8" />
+        </linearGradient>
+        <linearGradient id="markGradLight" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#4C8BF0" />
+          <stop offset="1" stop-color="#8FB5F8" />
+        </linearGradient>
         <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" /></symbol>
         <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6" /></symbol>
         <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5" /><path d="M3 10h18M8 3v4m8-4v4" /></symbol>
@@ -54,19 +65,8 @@
       <div class="nav__inner">
         <a class="brand" href="index.html" aria-label="MyEventScape home">
           <svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true">
-            <defs>
-              <linearGradient id="markGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#101B33" />
-                <stop offset=".55" stop-color="#2356A8" />
-                <stop offset="1" stop-color="#2D72E8" />
-              </linearGradient>
-            </defs>
-            <path
-              d="M10 6h7.4L24 13.4 30.6 6H38v17.2c0 6.3-4.6 11.6-10.9 17.6L24 43.6l-3.1-2.8C14.6 34.8 10 29.5 10 23.2V6Z"
-              fill="url(#markGrad)"
-            />
-            <circle cx="24" cy="24.5" r="5" fill="#fff" />
-            <circle cx="24" cy="24.5" r="2.4" fill="#2D72E8" />
+            <path class="mark-body" d="M6 7h11.5L24 17l6.5-10H42v19L24 47.5 6 26V7Z" />
+            <circle cx="24" cy="28.5" r="5.8" fill="#fff" />
           </svg>
           <span class="brand__word">My<em>Event</em>Scape</span>
         </a>
@@ -108,52 +108,32 @@
     <main id="main">
       <!-- ============ hero ============ -->
       <section class="hero" aria-labelledby="heroTitle">
-        <div class="hero__bg" aria-hidden="true">
-          <div class="hero__dots"></div>
-          <div class="hero__glow hero__glow--a"></div>
-          <div class="hero__glow hero__glow--b"></div>
-          <div class="orbit orbit--outer"></div>
-          <div class="orbit orbit--inner"></div>
-        </div>
-
-        <!-- floating orbit chips -->
-        <div class="hero__chips" aria-hidden="true">
-          <span class="chip chip--1" data-float="1"><svg><use href="#i-calendar" /></svg></span>
-          <span class="chip chip--2" data-float="2"><svg><use href="#i-pin" /></svg></span>
-          <span class="chip chip--3" data-float="3"><svg><use href="#i-shield" /></svg></span>
-          <span class="chip chip--4" data-float="4"><svg><use href="#i-megaphone" /></svg></span>
-          <span class="chip chip--5" data-float="5"><svg><use href="#i-chat" /></svg></span>
-          <span class="chip chip--6" data-float="6"><svg><use href="#i-layers" /></svg></span>
-        </div>
-
         <div class="hero__content">
           <p class="hero__pill" data-hero="0">
             <span class="pulse-dot" aria-hidden="true"></span>
-            The event operations platform
+            Plan&nbsp;&middot;&nbsp;Coordinate&nbsp;&middot;&nbsp;Elevate
           </p>
           <h1 class="hero__title" id="heroTitle">
-            <span class="hero__word" data-hero="1">Plan.</span>
-            <span class="hero__word" data-hero="2">Coordinate.</span>
-            <span class="hero__word hero__word--accent" data-hero="3">Elevate.</span>
+            <span class="hero__line" data-hero="1">One platform. Every crew.</span>
+            <span class="hero__line" data-hero="2">Events that run <em>flawlessly.</em></span>
           </h1>
-          <p class="hero__sub" data-hero="4">
-            One platform for the people behind great events — planners, vendors, and
-            public safety, finally on the same page.
+          <p class="hero__sub" data-hero="3">
+            MyEventScape puts planners, vendors, and public safety on the same page —
+            permits, live maps, and comms in one place.
           </p>
-          <div class="hero__actions" data-hero="5">
+          <div class="hero__actions" data-hero="4">
             <a class="btn btn--primary btn--lg" href="contact.html">
               <span>Get a demo</span>
               <span class="btn__circle"><svg><use href="#i-arrow-right" /></svg></span>
             </a>
-            <a class="btn btn--text" href="#platform">
-              Explore the platform
-              <svg class="btn__arrow"><use href="#i-arrow-right" /></svg>
-            </a>
+            <a class="btn btn--soft" href="#platform">Explore the platform</a>
           </div>
         </div>
 
         <!-- command deck -->
         <div class="deck-zone">
+          <img class="hero__etch hero__etch--left" src="assets/img/etch-left.svg" alt="" decoding="async" aria-hidden="true" />
+          <img class="hero__etch hero__etch--right" src="assets/img/etch-right.svg" alt="" decoding="async" aria-hidden="true" />
           <figure class="deck" id="deck" aria-label="MyEventScape command center preview">
             <div class="deck__chrome" aria-hidden="true">
               <span class="deck__dot"></span><span class="deck__dot"></span><span class="deck__dot"></span>
@@ -161,7 +141,7 @@
             </div>
             <div class="deck__app" aria-hidden="true">
               <aside class="deck__rail">
-                <svg class="deck__rail-logo" viewBox="0 0 48 48"><path d="M10 6h7.4L24 13.4 30.6 6H38v17.2c0 6.3-4.6 11.6-10.9 17.6L24 43.6l-3.1-2.8C14.6 34.8 10 29.5 10 23.2V6Z" fill="#2D72E8"/><circle cx="24" cy="24.5" r="5" fill="#fff"/></svg>
+                <svg class="deck__rail-logo" viewBox="0 0 48 48"><path d="M6 7h11.5L24 17l6.5-10H42v19L24 47.5 6 26V7Z" fill="#2D72E8"/><circle cx="24" cy="28.5" r="5.8" fill="#fff"/></svg>
                 <span class="deck__rail-icon is-active"><svg><use href="#i-map" /></svg></span>
                 <span class="deck__rail-icon"><svg><use href="#i-grid" /></svg></span>
                 <span class="deck__rail-icon"><svg><use href="#i-file-check" /></svg></span>
@@ -222,36 +202,6 @@
             </div>
           </figure>
 
-          <!-- floating cards -->
-          <aside class="float float--permit" data-parallax="0.12" aria-hidden="true">
-            <span class="float__icon float__icon--green"><svg><use href="#i-file-check" /></svg></span>
-            <div>
-              <strong>Parade permit approved</strong>
-              <span>City of Riverton · 3 of 3 agencies</span>
-            </div>
-            <span class="float__check"><svg><use href="#i-check" /></svg></span>
-          </aside>
-
-          <aside class="float float--feed" data-parallax="-0.1" aria-hidden="true">
-            <div class="float__row">
-              <span class="face face--c">FM</span>
-              <div><strong>Fire Marshal</strong><span>approved the staging plan</span></div>
-              <em>2m</em>
-            </div>
-            <div class="float__row">
-              <span class="face face--b">LT</span>
-              <div><strong>Luna Tacos</strong><span>uploaded insurance docs</span></div>
-              <em>8m</em>
-            </div>
-          </aside>
-
-          <aside class="float float--pin" data-parallax="0.18" aria-hidden="true">
-            <span class="float__icon float__icon--blue"><svg><use href="#i-pin" /></svg></span>
-            <div>
-              <strong>Main Stage · Grid B4</strong>
-              <span>Power drop 3 assigned</span>
-            </div>
-          </aside>
         </div>
 
         <!-- stat strip -->
@@ -500,9 +450,8 @@
         <div class="footer__brand">
           <a class="brand brand--light" href="index.html" aria-label="MyEventScape home">
             <svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true">
-              <path d="M10 6h7.4L24 13.4 30.6 6H38v17.2c0 6.3-4.6 11.6-10.9 17.6L24 43.6l-3.1-2.8C14.6 34.8 10 29.5 10 23.2V6Z" fill="#2D72E8" />
-              <circle cx="24" cy="24.5" r="5" fill="#101B33" />
-              <circle cx="24" cy="24.5" r="2.4" fill="#2D72E8" />
+              <path class="mark-body mark-body--light" d="M6 7h11.5L24 17l6.5-10H42v19L24 47.5 6 26V7Z" />
+              <circle cx="24" cy="28.5" r="5.8" fill="#fff" />
             </svg>
             <span class="brand__word">My<em>Event</em>Scape</span>
           </a>
